@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wM5UX2hC0O/XvoMuTuHw8rT5cNgX33ttS7hnLLZlxtA=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DRgGPNgixflEzefukub5Aev17FLEMbEQBfGZ5xdkRYk=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -460,7 +460,9 @@ import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, delet
 if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(_){document.documentElement.innerHTML=""}throw new Error("framed")}
 const SUBJ=["고1 통합사회","고1 한국사","수능 통합사회"];
 const KIND=["개념 질문","문제 풀이","공부법·시험","기타"];
-const CLS=["학원","과외"];
+const CLS=["학원","과외","직접 신청"];
+const VIA=[["학원 이름","예: 시대인재 대치",1],["연결 경로 (선택)","예: 김과외, 지인 소개",0]];
+const clsTxt=m=>CLS[m.cls|0]+(m.via?" · "+m.via:"");
 const GRADE=["","1학년","2학년","3학년","졸업생(N수)","조교"];
 const UNIVS="서울대학교,연세대학교,고려대학교,서강대학교,성균관대학교,한양대학교,중앙대학교,경희대학교,한국외국어대학교,서울시립대학교,이화여자대학교,건국대학교,동국대학교,홍익대학교,국민대학교,숭실대학교,세종대학교,단국대학교,광운대학교,명지대학교,상명대학교,가톨릭대학교,숙명여자대학교,성신여자대학교,서울여자대학교,덕성여자대학교,동덕여자대학교,서울과학기술대학교,한성대학교,서경대학교,삼육대학교,성공회대학교,총신대학교,한국체육대학교,한국예술종합학교,서울교육대학교,경인교육대학교,인하대학교,아주대학교,인천대학교,가천대학교,경기대학교,한국항공대학교,한양대학교 ERICA,한국공학대학교,수원대학교,강남대학교,용인대학교,한신대학교,평택대학교,협성대학교,안양대학교,성결대학교,대진대학교,을지대학교,차의과학대학교,한경국립대학교,강원대학교,한림대학교,연세대학교 미래캠퍼스,강릉원주대학교,춘천교육대학교,상지대학교,가톨릭관동대학교,충남대학교,충북대학교,한국교원대학교,한국기술교육대학교,공주대학교,공주교육대학교,청주교육대학교,한밭대학교,한남대학교,대전대학교,배재대학교,목원대학교,우송대학교,건양대학교,순천향대학교,호서대학교,선문대학교,백석대학교,남서울대학교,나사렛대학교,단국대학교 천안캠퍼스,상명대학교 천안캠퍼스,고려대학교 세종캠퍼스,홍익대학교 세종캠퍼스,한국과학기술원(KAIST),청주대학교,서원대학교,충북보건과학대학교,세명대학교,중부대학교,한서대학교,전북대학교,전주대학교,원광대학교,군산대학교,우석대학교,전주교육대학교,전남대학교,조선대학교,광주과학기술원(GIST),광주교육대학교,호남대학교,광주대학교,동신대학교,목포대학교,순천대학교,목포해양대학교,경북대학교,영남대학교,계명대학교,대구대학교,대구가톨릭대학교,대구교육대학교,대구경북과학기술원(DGIST),포항공과대학교(POSTECH),한동대학교,금오공과대학교,안동대학교,경일대학교,대구한의대학교,동국대학교 WISE캠퍼스,부산대학교,부경대학교,동아대학교,한국해양대학교,부산교육대학교,동의대학교,경성대학교,부산외국어대학교,신라대학교,동서대학교,인제대학교,고신대학교,울산대학교,울산과학기술원(UNIST),경상국립대학교,창원대학교,경남대학교,진주교육대학교,제주대학교,한국방송통신대학교,육군사관학교,해군사관학교,공군사관학교,경찰대학".split(",");let regTA=false;
 function findUnivs(q){q=q.replace(/\s+/g,"").replace(/(대학교|대학|대)$/,"");if(!q)return[];const a=[],b=[];for(const n of UNIVS){const k=n.replace(/\s+/g,"");if(k.startsWith(q))a.push({n,r:""});else if(k.includes(q))b.push({n,r:""})}return [...a,...b].slice(0,8)}
@@ -538,7 +540,8 @@ function gateView(g){
   `<main class="gut"><form class="panel stack gate${regTA?" ta":""}" id="rf" autocomplete="off">
     <label class="f">입장 코드<input type="text" id="rcode" maxlength="40" required placeholder="선생님께 받은 코드" autocapitalize="characters" spellcheck="false"></label>
     <div class="f">구분<div class="seg" id="rr"><button type="button" data-rr="0" aria-pressed="${!regTA}">학생</button><button type="button" data-rr="1" aria-pressed="${regTA}">조교</button></div></div>
-    <div class="f stu">수업<div class="seg" id="rc">${CLS.map((c,i)=>`<button type="button" data-rc="${i}" aria-pressed="false">${c}</button>`).join("")}</div></div>
+    <div class="f stu">어떻게 수업을 듣나요<div class="seg" id="rc">${CLS.map((c,i)=>`<button type="button" data-rc="${i}" aria-pressed="false">${c}</button>`).join("")}</div><span class="hint" id="rchint">다니는 학원, 과외(김과외 등), 신상명 통합사회 연구소에 직접 신청한 수업 중에서 골라 주세요.</span></div>
+    <label class="f stu" id="rvw" style="display:none"><span id="rvlab">학원 이름</span><input type="text" id="rv" maxlength="30" placeholder="예: 시대인재 대치"></label>
     <div class="f"><span id="rslab">학교</span><div class="sbox"><input type="text" id="rs" maxlength="40" required placeholder="학교 이름 검색 (예: 한빛고)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="slist"><div class="slist" id="slist" role="listbox" hidden></div></div><span class="hint" id="shint">${regTA?U_HINT:S_HINT}</span></div>
     <label class="f tao">학과<input type="text" id="rd" maxlength="30" placeholder="예: 사회교육과"></label>
     <div class="f stu">학년<div class="seg" id="rg">${[1,2,3,4].map(g=>`<button type="button" data-rg="${g}" aria-pressed="false">${GRADE[g]}</button>`).join("")}</div></div>
@@ -612,10 +615,10 @@ function adminView(){
     <div class="err" id="cerr"></div>
     <p class="small" style="margin:0">조교는 가입 화면에서 ‘조교’를 고르고 대학교·학과를 적어 신청해요. <b>조교로 승인</b>을 누르면 바로 조교가 되고, 아래 ‘승인된 학생’에서 지정·해제할 수도 있어요. 조교는 질문을 보고 답변만 달 수 있고, 학생 관리·승인 관리·연락처·수강료는 볼 수 없어요.</p>
     <p class="small" style="margin:0">코드가 퍼졌다면 바로 바꾸세요. 이미 승인된 학생은 영향 없고, 새로 신청하는 학생만 새 코드가 필요해요.</p></section>
-  <section><div class="sectitle">승인 대기</div>${pend.length?`<div class="reqs">${pend.map(r=>`<div class="req"><div class="qmeta">${(r.grade|0)===5?'<span class="tag kl">조교 신청</span>':`<span class="tag subj">${esc(CLS[r.cls|0])}</span>`}${r.code&&classOfCode(r.code)?`<span class="tag kl">→ ${esc(klasses[classOfCode(r.code)].name)}</span>`:""}${members[r.id]?'<span class="tag wait">재신청</span>':""}<span class="sp"></span><time>${ago(r.at)}</time></div>
+  <section><div class="sectitle">승인 대기</div>${pend.length?`<div class="reqs">${pend.map(r=>`<div class="req"><div class="qmeta">${(r.grade|0)===5?'<span class="tag kl">조교 신청</span>':`<span class="tag subj">${esc(clsTxt(r))}</span>`}${r.code&&classOfCode(r.code)?`<span class="tag kl">→ ${esc(klasses[classOfCode(r.code)].name)}</span>`:""}${members[r.id]?'<span class="tag wait">재신청</span>':""}<span class="sp"></span><time>${ago(r.at)}</time></div>
     <div class="sheet"><b>${esc(r.name)}</b> <span class="small">· ${esc(who(r))}${r.region?" ("+esc(r.region)+")":""}</span><p class="small" style="margin:4px 0 0">${esc(r.email)}${r.phone?((r.grade|0)===5?" · 전화 ":" · 학생 ")+esc(r.phone):""}${r.parent?" · 학부모 "+esc(r.parent):""}</p>${r.msg?`<p class="small" style="margin:6px 0 0;color:#555">“${esc(r.msg)}”</p>`:""}</div>
     <div class="qact"><button class="btn primary sm" data-approve="${esc(r.id)}">${(r.grade|0)===5?"조교로 승인":"승인"}</button><button class="btn danger sm" data-reject="${esc(r.id)}">거절</button><span class="sp"></span>${banBtn(r.id)}</div></div>`).join("")}</div>`:`<div class="empty" style="padding:36px 28px"><p>새 입장 신청이 없어요.</p></div>`}</section>
-  <section><div class="sectitle">승인된 학생 ${approved.length}</div>${approved.length?`<table class="mt stk"><thead><tr><th>이름</th><th>학교 · 학년</th><th>수업</th><th>이메일</th><th>승인일</th><th>질문</th><th></th></tr></thead><tbody>${approved.map(([id,m])=>`<tr><td data-l="이름">${esc(m.name)}${m.role==="ta"?' <span class="tag kl">조교</span>':""}</td><td data-l="학교·학년">${esc(who(m))}</td><td data-l="수업">${m.role==="ta"?"-":esc(CLS[m.cls|0])}</td><td data-l="이메일">${esc(m.email)}</td><td class="c" data-l="승인일">${day(m.at)}</td><td class="c" data-l="질문">${qn(id)}</td><td style="text-align:right"><button class="btn sm" data-ta="${esc(id)}">${m.role==="ta"?"조교 해제":"조교로 지정"}</button> ${armed==="x:"+id?`<button class="btn danger sm" data-revoke="${esc(id)}">정말 취소할까요?</button>`:`<button class="btn ghost sm" data-arm="x:${esc(id)}">승인 취소</button>`} ${banBtn(id)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:36px 28px"><p>아직 승인한 학생이 없어요.</p></div>`}</section>
+  <section><div class="sectitle">승인된 학생 ${approved.length}</div>${approved.length?`<table class="mt stk"><thead><tr><th>이름</th><th>학교 · 학년</th><th>수업</th><th>이메일</th><th>승인일</th><th>질문</th><th></th></tr></thead><tbody>${approved.map(([id,m])=>`<tr><td data-l="이름">${esc(m.name)}${m.role==="ta"?' <span class="tag kl">조교</span>':""}</td><td data-l="학교·학년">${esc(who(m))}</td><td data-l="수업">${m.role==="ta"?"-":esc(clsTxt(m))}</td><td data-l="이메일">${esc(m.email)}</td><td class="c" data-l="승인일">${day(m.at)}</td><td class="c" data-l="질문">${qn(id)}</td><td style="text-align:right"><button class="btn sm" data-ta="${esc(id)}">${m.role==="ta"?"조교 해제":"조교로 지정"}</button> ${armed==="x:"+id?`<button class="btn danger sm" data-revoke="${esc(id)}">정말 취소할까요?</button>`:`<button class="btn ghost sm" data-arm="x:${esc(id)}">승인 취소</button>`} ${banBtn(id)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:36px 28px"><p>아직 승인한 학생이 없어요.</p></div>`}</section>
   ${rej.length?`<section><div class="sectitle">거절 · 취소 ${rej.length}</div><table class="mt stk"><thead><tr><th>이름</th><th>학교 · 학년</th><th>이메일</th><th>처리일</th><th></th></tr></thead><tbody>${rej.map(([id,m])=>`<tr><td data-l="이름">${esc(m.name)}</td><td data-l="학교·학년">${esc(who(m))}</td><td data-l="이메일">${esc(m.email)}</td><td class="c" data-l="처리일">${day(m.at)}</td><td style="text-align:right"><button class="btn ok sm" data-approve="${esc(id)}">다시 승인</button> ${banBtn(id)}</td></tr>`).join("")}</tbody></table></section>`:""}
   <section><div class="sectitle">차단된 사람 ${ban.length}</div>${ban.length?`<table class="mt stk"><thead><tr><th>이름</th><th>학교 · 학년</th><th>이메일</th><th>차단일</th><th></th></tr></thead><tbody>${ban.map(([id,m])=>`<tr><td data-l="이름">${esc(m.name)}</td><td data-l="학교·학년">${esc(who(m))}</td><td data-l="이메일">${esc(m.email)}</td><td class="c" data-l="차단일">${day(m.at)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-unban="${esc(id)}">차단 해제</button> ${armed==="d:"+id?`<button class="btn danger sm" data-purge="${esc(id)}">질문·기록까지 모두 지울까요?</button>`:`<button class="btn ghost sm" data-arm="d:${esc(id)}">완전 삭제</button>`}</td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:36px 28px"><p>차단한 사람이 없어요. 문제가 있는 사람은 위 목록에서 ‘차단’을 누르면 바로 게시판에서 막히고, 다시 신청할 수도 없어요.</p></div>`}
     <div class="err" id="berr"></div>
@@ -697,7 +700,7 @@ function studentsView(){
     top=`<div class="folds">${fc("all","전체 수료생",fin.length)}${folds.map(f=>fc(f,f,fin.filter(x=>x.s.folder===f).length)).join("")}${none?fc("","미분류",none):""}</div>`;
   }else{
     const sel=act.filter(x=>pick.has(x.id));
-    top=`<div class="chips">${chip("all","전체",all.length)}${chip("g1","고1 내신",all.filter(x=>g(x)===1).length)}${chip("g3","수능 대비",all.filter(x=>g(x)===3||g(x)===4).length)}${chip("0","학원",all.filter(x=>(x.m.cls|0)===0).length)}${chip("1","과외",all.filter(x=>(x.m.cls|0)===1).length)}${chip("due",mon+" 미납",unpaid.length)}</div>`+
+    top=`<div class="chips">${chip("all","전체",all.length)}${chip("g1","고1 내신",all.filter(x=>g(x)===1).length)}${chip("g3","수능 대비",all.filter(x=>g(x)===3||g(x)===4).length)}${chip("0","학원",all.filter(x=>(x.m.cls|0)===0).length)}${chip("1","과외",all.filter(x=>(x.m.cls|0)===1).length)}${chip("2","직접 신청",all.filter(x=>(x.m.cls|0)===2).length)}${chip("due",mon+" 미납",unpaid.length)}</div>`+
     (sel.length?`<div class="bulk" data-keep><b>${sel.length}명 선택</b><span class="small">수료 폴더</span><input type="text" id="bfold" list="bfl" maxlength="40" value="${esc(sugFolder(sel))}">${folderList("bfl")}<button class="btn primary sm" data-bulkdone>선택한 학생 수료 처리</button>${kList().length?`<span class="bsep"></span><select id="bk" aria-label="넣을 반">${kList().map(([id,k])=>`<option value="${esc(id)}" ${sf.k===id?"selected":""}>${esc(k.name)}</option>`).join("")}</select><button class="btn sm" data-bkin>반에 넣기</button>${sf.k!=="all"?`<button class="btn sm" data-bkout>이 반에서 빼기</button>`:""}`:""}<button class="btn ghost sm" data-pickclr>선택 해제</button></div>`:"");
   }
   const rows=list.map(x=>{const p=x.s.pay&&x.s.pay[ym],l=x.s.last;
@@ -727,7 +730,7 @@ function studentView(id){
     <td data-l="메모"><input type="text" class="pmemo" maxlength="60" value="${esc(p.memo||"")}" placeholder="계좌이체, 현금 등"></td>
     <td style="text-align:right;white-space:nowrap">${paid?"":`<button class="btn primary sm" data-ptoday="${ym}">오늘 납부</button> `}<button class="btn sm" data-psave="${ym}">저장</button>${paid?(armed==="p:"+ym?` <button class="btn danger sm" data-pclear="${ym}">정말 지울까요?</button>`:` <button class="btn ghost sm" data-arm="p:${ym}">지우기</button>`):""}</td></tr>`}).join("");
   const progList=prog.length?`<div class="plist">${prog.map(g=>`<div class="pitem"><div class="qmeta"><span class="tag subj s${g.subj|0}">${esc(SUBJ[g.subj|0])}</span><span class="sp"></span><time>${dotDate(g.date)}</time></div><div class="sheet"><b>${esc(g.range)}</b>${g.memo?`<p class="body" style="margin-top:6px">${esc(g.memo)}</p>`:""}</div><div class="qact"><span class="sp"></span>${armed==="g:"+g.id?`<button class="btn danger sm" data-gdel="${esc(g.id)}">정말 삭제할까요?</button>`:`<button class="btn ghost sm" data-arm="g:${esc(g.id)}">삭제</button>`}</div></div>`).join("")}</div>`:`<div class="empty" style="padding:36px 28px"><p>아직 진도 기록이 없어요. 위에서 첫 수업을 기록해 보세요.</p></div>`;
-  return intro(done?"Graduate · 수료생":"Student",esc(m.name),`${grpOf(gr)?esc(grpOf(gr))+" · ":""}${esc(CLS[m.cls|0])} · ${esc(who(m))}${m.region?" ("+esc(m.region)+")":""}<br><span class="small">${m.manual?"직접 추가한 학생 · 사이트 미가입":esc(m.email||"")+(presence[id]?" · 최근 접속 "+seenAgo(id):"")}</span>`,
+  return intro(done?"Graduate · 수료생":"Student",esc(m.name),`${grpOf(gr)?esc(grpOf(gr))+" · ":""}${esc(clsTxt(m))} · ${esc(who(m))}${m.region?" ("+esc(m.region)+")":""}<br><span class="small">${m.manual?"직접 추가한 학생 · 사이트 미가입":esc(m.email||"")+(presence[id]?" · 최근 접속 "+seenAgo(id):"")}</span>`,
     `<div class="stats">${[[fee>0?won(fee):"-","월 수강료"],done?[dotDate(s.doneAt||"").slice(2)||"-","수료일"]:[paidIn(s,ymOf(new Date()))?"납부":"미납",(new Date().getMonth()+1)+"월 납부"],[prog.length,"진도 기록"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`)+
   `<main class="gut stack" style="gap:48px"><div><button class="btn" data-sback>← 학생 목록</button></div>
   <section><div class="sectitle">학년 · 상태</div>
@@ -828,7 +831,7 @@ function allPeople(){const ids=new Set([...Object.keys(members),...Object.keys(s
 async function exportCsv(kind){
   const ym=ymOf(new Date()),P=allPeople(),kn=s=>(s.classes||[]).filter(k=>klasses[k]).map(k=>klasses[k].name).join(" / ");
   if(kind==="students")csvDownload("학생명단",[["이름","상태","수료 폴더","학교","학년","과정","수업","반","학생 연락처","학부모 연락처","이메일","월 수강료","이번 달 납부일","최근 진도","최근 접속","메모","구분"],
-    ...P.map(({id,m,s})=>[m.name,s.state==="done"?"수료":"수강 중",s.folder||"",m.school||"",GRADE[m.grade|0]||"",grpOf(m.grade|0),CLS[m.cls|0],kn(s),s.phone||"",s.parent||"",m.email||"",s.fee||"",(s.pay&&s.pay[ym]&&s.pay[ym].date)||"",s.last?`${s.last.date} ${s.last.range}`:"",presence[id]?day(presence[id].at):"",s.memo||"",m.manual?"직접 추가":"가입"])]);
+    ...P.map(({id,m,s})=>[m.name,s.state==="done"?"수료":"수강 중",s.folder||"",m.school||"",GRADE[m.grade|0]||"",grpOf(m.grade|0),clsTxt(m),kn(s),s.phone||"",s.parent||"",m.email||"",s.fee||"",(s.pay&&s.pay[ym]&&s.pay[ym].date)||"",s.last?`${s.last.date} ${s.last.range}`:"",presence[id]?day(presence[id].at):"",s.memo||"",m.manual?"직접 추가":"가입"])]);
   else if(kind==="pay"){const rows=[["이름","월","금액","납부일","메모"]];for(const{m,s}of P)for(const[k,v]of Object.entries(s.pay||{}).sort())rows.push([m.name,k,v.amt||"",v.date||"",v.memo||""]);csvDownload("납부내역",rows)}
   else if(kind==="prog"){const rows=[["이름","수업 날짜","과목","진도 범위","메모"]];for(const{id,m}of P){try{const g=await getDocs(collection(db,"students",id,"progress"));g.docs.map(d=>d.data()).sort((a,b)=>a.date<b.date?-1:1).forEach(x=>rows.push([m.name,x.date,SUBJ[x.subj|0],x.range,x.memo||""]))}catch(_){}}csvDownload("진도기록",rows)}
   else if(kind==="qs")csvDownload("질문목록",[["날짜","학생","과목","유형","제목","상태","답변 수"],...qs.map(q=>[day(q.createdAt),(members[q.authorId]||{}).name||q.authorName,SUBJ[q.subject|0],KIND[q.kind|0],q.title,stOf(q)[1],q.answerCount|0])]);
@@ -1196,7 +1199,8 @@ document.addEventListener("submit",async e=>{
     const code=$("#rcode").value.replace(/\s/g,"").toUpperCase(),name=$("#rn").value.trim(),school=$("#rs").value.trim();
     const pc=document.querySelector("#rc [aria-pressed=true]"),pg=document.querySelector("#rg [aria-pressed=true]");
     if(!code){$("#rerr").textContent="입장 코드를 적어 주세요.";return}
-    if(!regTA&&!pc){$("#rerr").textContent="학원인지 과외인지 골라 주세요.";return}
+    if(!regTA&&!pc){$("#rerr").textContent="어떻게 수업을 듣는지 골라 주세요.";return}
+    const via=!regTA&&VIA[+pc.dataset.rc]?$("#rv").value.trim().replace(/\s+/g," "):"";if(!regTA&&+pc.dataset.rc===0&&!via){$("#rerr").textContent="다니는 학원 이름을 적어 주세요.";return}
     if(!school){$("#rerr").textContent=regTA?"대학교를 적어 주세요.":"학교를 적어 주세요.";return}
     if(!regTA&&!pg){$("#rerr").textContent="학년을 골라 주세요.";return}
     const dept=regTA?$("#rd").value.trim():"";if(regTA&&!dept){$("#rerr").textContent="학과를 적어 주세요.";return}
@@ -1208,7 +1212,7 @@ document.addEventListener("submit",async e=>{
     if(!$("#ragree").checked){$("#rerr").textContent="개인정보 수집·이용에 동의해야 신청할 수 있어요.";return}
     const cls=regTA?0:+pc.dataset.rc,grade=regTA?5:+pg.dataset.rg,region=regTA?"":schoolPick&&schoolPick.n===school?schoolPick.r:"";
     busy=true;
-    try{await setDoc(doc(db,"requests",me.uid),{code,name,school,region,grade,cls,phone,...(regTA?{dept}:{parent}),email:me.email,at:serverTimestamp()});document.activeElement&&document.activeElement.blur();render()}
+    try{await setDoc(doc(db,"requests",me.uid),{code,name,school,region,grade,cls,phone,...(regTA?{dept}:{parent}),...(via?{via}:{}),email:me.email,at:serverTimestamp()});document.activeElement&&document.activeElement.blur();render()}
     catch(err){$("#rerr").textContent=err&&err.code==="permission-denied"?"입장 코드가 맞지 않아요. 선생님께 받은 코드를 다시 확인해 주세요.":"신청하지 못했어요. 잠시 후 다시 시도해 주세요."}
     busy=false;return;
   }
@@ -1247,7 +1251,7 @@ document.addEventListener("click",async e=>{
   else if(d.back!==undefined){location.hash="board"}
   else if(d.ask!==undefined)openCompose();
   else if(d.close!==undefined)close();
-  else if(d.rc!==undefined){document.querySelectorAll("#rc button").forEach(b=>b.setAttribute("aria-pressed",b===t))}
+  else if(d.rc!==undefined){document.querySelectorAll("#rc button").forEach(b=>b.setAttribute("aria-pressed",b===t));const v=VIA[+d.rc],w=$("#rvw");w.style.display=v?"":"none";if(v){$("#rvlab").textContent=v[0];$("#rv").placeholder=v[1]}}
   else if(d.nf!==undefined){nf=d.nf;render()}
   else if(d.nc!==undefined){nCat=+d.nc;document.querySelectorAll("#ncat button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.nc===nCat)))}
   else if(d.pdel){const id=d.pdel;armed=null;if(!isTeacher)return;try{await deleteDoc(doc(db,"posts",id));location.hash="notes"}catch(err){render()}}
@@ -1360,7 +1364,7 @@ document.addEventListener("click",async e=>{
   else if(d.ta){const m=members[d.ta];if(!m||m.status!=="approved")return;t.disabled=true;try{await updateDoc(doc(db,"members",d.ta),{role:m.role==="ta"?"":"ta"})}catch(err){t.disabled=false}}
   else if(d.approve||d.reject||d.revoke||d.ban||d.unban){
     const id=d.approve||d.reject||d.revoke||d.ban||d.unban,r=reqs.find(x=>x.id===id)||{},old=members[id]||{};armed=null;t.disabled=true;
-    try{await setDoc(doc(db,"members",id),{status:d.approve?"approved":d.ban?"banned":"rejected",name:r.name||old.name||"학생",school:r.school||old.school||"",grade:(r.grade??old.grade??0)|0,region:r.region||old.region||"",...((r.dept||old.dept)?{dept:r.dept||old.dept}:{}),cls:(r.cls??old.cls??0)|0,email:r.email||old.email||"",classes:(students[id]||{}).classes||old.classes||[],...(d.approve&&(old.role==="ta"||(r.grade|0)===5)?{role:"ta"}:{}),at:serverTimestamp()});
+    try{await setDoc(doc(db,"members",id),{status:d.approve?"approved":d.ban?"banned":"rejected",name:r.name||old.name||"학생",school:r.school||old.school||"",grade:(r.grade??old.grade??0)|0,region:r.region||old.region||"",...((r.dept||old.dept)?{dept:r.dept||old.dept}:{}),cls:(r.cls??old.cls??0)|0,...((r.via||old.via)?{via:r.via||old.via}:{}),email:r.email||old.email||"",classes:(students[id]||{}).classes||old.classes||[],...(d.approve&&(old.role==="ta"||(r.grade|0)===5)?{role:"ta"}:{}),at:serverTimestamp()});
       const autoK=d.approve&&r.code?classOfCode(r.code):null;if(autoK){const cur=(students[id]||{}).classes||[];if(!cur.includes(autoK))await setClasses(id,[...cur,autoK])}
       if(d.approve&&(r.grade|0)!==5&&(r.phone||r.parent)){const st=students[id]||{};await setDoc(doc(db,"students",id),{phone:st.phone||r.phone||"",parent:st.parent||r.parent||"",at:serverTimestamp()},{merge:true})}}catch(err){t.disabled=false}
   }
