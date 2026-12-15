@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RNrBM5V4ycciIzzlqrvGjLHB1H3GgtVJwc0daEOsZNQ=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OJCLiFHpdfXw7Ziy8gDw/EhBI8nQO9kz/ww2DFFU1WE=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -190,7 +190,7 @@ a.btn{text-decoration:none}
 .draft .who{color:#1f5f9e!important}
 
 /* ===== 디자인 다듬기 v2: 둥근 카드, 과목 색, 부드러운 그림자 ===== */
-:root{--s0:#2f7f73;--s0-soft:#e8f3f0;--s1:#b2563d;--s1-soft:#f8ece7;--s2:#6a55c2;--s2-soft:#efecfa;--radius:16px}
+:root{--s0:#2f7f73;--s0-soft:#e8f3f0;--s1:#b2563d;--s1-soft:#f8ece7;--s2:#6a55c2;--s2-soft:#efecfa;--s3:#4f5868;--s3-soft:#eceff3;--radius:16px}
 body{background:#fafaf8}
 .top{box-shadow:0 1px 0 #ffffff10}
 .dday{background:none;border:0;border-radius:0;font:inherit;cursor:pointer;text-align:left;display:flex;align-items:baseline;gap:14px;margin-right:auto;padding-left:18px;border-left:1px solid #e2e2e0;color:#1c1c1c;white-space:nowrap;line-height:1.2}
@@ -231,11 +231,11 @@ input[type=date]{min-height:44px;color:#222;-webkit-appearance:none;appearance:n
 .tag.subj{border-color:transparent}
 .tag.subj.s0{color:var(--s0);background:var(--s0-soft)}
 .tag.subj.s1{color:var(--s1);background:var(--s1-soft)}
-.tag.subj.s2{color:var(--s2);background:var(--s2-soft)}
+.tag.subj.s2{color:var(--s2);background:var(--s2-soft)}.tag.subj.s3{color:var(--s3);background:var(--s3-soft)}
 .qcard{border-radius:var(--radius);overflow:hidden;border-color:#ececea;box-shadow:0 1px 2px #0000000a;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
 button.qcard:hover{transform:translateY(-2px);box-shadow:0 12px 32px #0000000f;border-color:#e2e2e0}
-.qcard.sc0{box-shadow:inset 4px 0 0 var(--s0),0 1px 2px #0000000a}.qcard.sc1{box-shadow:inset 4px 0 0 var(--s1),0 1px 2px #0000000a}.qcard.sc2{box-shadow:inset 4px 0 0 var(--s2),0 1px 2px #0000000a}
-button.qcard.sc0:hover{box-shadow:inset 4px 0 0 var(--s0),0 12px 32px #0000000f}button.qcard.sc1:hover{box-shadow:inset 4px 0 0 var(--s1),0 12px 32px #0000000f}button.qcard.sc2:hover{box-shadow:inset 4px 0 0 var(--s2),0 12px 32px #0000000f}
+.qcard.sc0{box-shadow:inset 4px 0 0 var(--s0),0 1px 2px #0000000a}.qcard.sc1{box-shadow:inset 4px 0 0 var(--s1),0 1px 2px #0000000a}.qcard.sc2{box-shadow:inset 4px 0 0 var(--s2),0 1px 2px #0000000a}.qcard.sc3{box-shadow:inset 4px 0 0 var(--s3),0 1px 2px #0000000a}
+button.qcard.sc0:hover{box-shadow:inset 4px 0 0 var(--s0),0 12px 32px #0000000f}button.qcard.sc1:hover{box-shadow:inset 4px 0 0 var(--s1),0 12px 32px #0000000f}button.qcard.sc2:hover{box-shadow:inset 4px 0 0 var(--s2),0 12px 32px #0000000f}button.qcard.sc3:hover{box-shadow:inset 4px 0 0 var(--s3),0 12px 32px #0000000f}
 .qcard.pinned{border-color:#111}
 .qmeta{border-bottom:0;padding:16px 24px 0}
 .sheet{padding:12px 26px 18px}
@@ -463,7 +463,7 @@ import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, delet
 
 /* ---------- 보안: 다른 사이트에 몰래 끼워 넣기(클릭재킹) 방지 ---------- */
 if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(_){document.documentElement.innerHTML=""}throw new Error("framed")}
-const SUBJ=["고1 통합사회","고1 한국사","수능 통합사회"];
+const SUBJ=["고1 통합사회","고1 한국사","수능 통합사회","수료생 1:1"];
 const KIND=["개념 질문","문제 풀이","공부법·시험","기타"];
 const CLS=["학원","과외","직접 신청"];
 const VIA=[["학원 이름","예: 시대인재 대치",1],["연결 경로 (선택)","예: 김과외, 지인 소개",0]];
@@ -475,7 +475,7 @@ const S_HINT="전국 고등학교 2,401곳에서 찾아요. 목록에 없으면 
 function regMode(){const f=$("#rf");if(!f)return;f.classList.toggle("ta",regTA);document.querySelectorAll("#rr button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.rr==="1")===regTA)));const i=$("#rs");i.placeholder=regTA?"대학교 이름 검색 (예: 충남대)":"학교 이름 검색 (예: 한빛고)";$("#rslab").textContent=regTA?"대학교":"학교";$("#rplab").textContent=regTA?"전화번호":"학생 전화번호";$("#shint").textContent=regTA?U_HINT:S_HINT;$("#rpp").required=!regTA;$("#slist").hidden=true}
 const subjFor=g=>g===1?[0,1]:(g===3||g===4)?[2]:[0,1,2];
 const grpOf=g=>g===1?"고1 내신":(g===3||g===4)?"수능 대비":g===2?"고2":"";
-const mySubj=()=>ST()?[0,1,2]:subjFor((myMember&&myMember.grade)|0);
+const mySubj=()=>ST()?[0,1,2]:isGrad()?[3]:subjFor((myMember&&myMember.grade)|0);
 const who=m=>[m.school,m.dept,GRADE[m.grade|0]].filter(Boolean).join(" · ");
 let SCHOOLS=null,schoolPick=null,schoolLoad=null;
 function loadSchools(){if(SCHOOLS||schoolLoad)return schoolLoad;schoolLoad=(window.__SCHOOLS_TXT?Promise.resolve(window.__SCHOOLS_TXT):fetch("schools.txt").then(r=>r.ok?r.text():"")).then(t=>{SCHOOLS=[];for(const line of t.split("\n")){const i=line.indexOf(":");if(i<0)continue;const [sido,gu]=line.slice(0,i).split("/");for(const n of line.slice(i+1).split(",")){if(!n)continue;const full=n[0]==="!"?n.slice(1):n+"고등학교";SCHOOLS.push({n:full,b:n[0]==="!"?full:n,r:(sido+" "+(gu||"")).trim()})}}}).catch(()=>{SCHOOLS=[]});return schoolLoad}
@@ -494,11 +494,12 @@ let app0,auth,db;
 try{app0=initializeApp(firebaseConfig);auth=getAuth(app0);db=getFirestore(app0)}catch(e){}
 
 let me=null,isTeacher=false,ready=false,qLoaded=false,busy=false;
-const isTA=()=>!isTeacher&&!!(myMember&&myMember.status==="approved"&&myMember.role==="ta"),ST=()=>isTeacher||isTA();
+const isTA=()=>!isTeacher&&!!(myMember&&myMember.status==="approved"&&myMember.role==="ta"),ST=()=>isTeacher||isTA(),isGrad=()=>!ST()&&!!(myMember&&myMember.status==="approved"&&myMember.grad===true);
 let myBlocked=undefined,blockedList={},myMember=undefined,myReq=undefined,members={},reqs=[],applies=[],qs=[],answers=[],entry=null,imgCache={};
 let page="board",openId=null,armed=null;
 const NCAT=["내신 시험 총평","수능 통합사회 총평","모의고사 총평","입시 칼럼","기타"];let posts=[],nf="all",openN=null,nEdit=null,nCat=0;
-let subs=[],qUnsub=null,ansUnsub=null,drafts={},qPub=[],qMine=[];
+let subs=[],qUnsub=null,ansUnsub=null,drafts={},qPub=[],qMine=[],qGq=[],gqUnsub=null,ansCol=null,gradLoad={m:false,s:false};const gradBusy=new Set();
+const colOf=id=>{const q=qs.find(x=>x.id===id);return q&&q._c==="gq"?"gq":"questions"},QC=q=>q&&q._c==="gq"?"gq":"questions";
 let students={},klasses={},prog=[],progUnsub=null,openSid=null;
 let notices={},presence={},seen=null,lastNew=new Set(),notifAsked=false;
 const draftUsed=new Set();
@@ -571,20 +572,27 @@ function boardView(mode){
   const cnt=fn=>base.filter(fn).length;
   const waits=base.filter(q=>stOf(q)[0]==="wait"),oldest=waits.length?Math.floor((Date.now()-Math.min(...waits.map(q=>ms(q.createdAt))))/864e5):0;
   const stats=`<div class="stats">${[[base.length,"전체 질문"],[waits.length,"답변 대기"],...(ST()&&waits.length?[[oldest+"일","가장 오래 기다린 질문"]]:[[cnt(q=>ms(q.createdAt)>wk),"이번 주"]])].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
+  const tsub=isTeacher?[0,1,2,3]:isGrad()?[3,...[0,1,2].filter(i=>base.some(q=>q.subject===i))]:mySubj();
   const tree=(items,key)=>`<div class="tree">${items.map(([v,l,n])=>`<button data-${key}="${v}" aria-pressed="${f[key]===v}"><span>${key==="subj"&&v!=="all"?`<i class="dot" style="background:var(--s${v})"></i>`:""}${l}</span><span class="n">${n}</span></button>`).join("")}</div>`;
   let list=filtered(base);
   if(ST()&&f.st==="wait")list=[...list].sort((a,b)=>ms(a.createdAt)-ms(b.createdAt));
   let body;
   if(!qLoaded)body=`<div class="empty"><h2>불러오는 중</h2></div>`;
+  else if(!base.length&&isGrad())body=`<div class="empty"><h2>아직 나눈 이야기가 없어요</h2><p>공부, 대학 생활, 진로 고민까지 무엇이든 편하게 물어보세요. 이 대화는 선생님과 나만 볼 수 있어요.</p></div>`;
   else if(!base.length)body=`<div class="empty"><h2>${mode==="mine"?"아직 올린 질문이 없어요":"아직 질문이 없어요"}</h2><p>${ST()?"학생들이 질문을 올리면 여기에 쌓여요.":"모르는 건 그날 바로 물어보세요. 사소한 질문도 환영이에요. 내 질문은 선생님과 조교만 볼 수 있어요."}</p></div>`;
   else if(!list.length)body=`<div class="empty"><h2>조건에 맞는 질문이 없어요</h2><p>과목이나 상태, 검색어를 바꿔 보세요.</p></div>`;
   else body=`<div class="qlist">${list.map(q=>{const[sc,sl]=stOf(q);return `<button class="qcard sc${q.subject|0}${q.pinned?" pinned":""}" data-open="${esc(q.id)}">
-    <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span><span class="tag">${esc(KIND[q.kind|0])}</span><span class="tag ${sc}">${sl}</span>${isNewQ(q)?`<span class="tag new">${newLabel(q)}</span>`:""}${isTeacher&&drafts[q.id]&&!drafts[q.id].done&&sc==="wait"?'<span class="tag ai">Claude 초안 있음</span>':""}${ST()&&sc==="wait"?(()=>{const wd=Math.floor((Date.now()-ms(q.createdAt))/864e5);return wd>=1?`<span class="tag late${wd>=3?" hot":""}">${wd}일째 대기</span>`:""})():""}<span class="sp"></span><time>${ago(q.createdAt)}</time></div>
+    <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span>${(q.subject|0)===3?"":`<span class="tag">${esc(KIND[q.kind|0])}</span>`}<span class="tag ${sc}">${sl}</span>${isNewQ(q)?`<span class="tag new">${newLabel(q)}</span>`:""}${isTeacher&&drafts[q.id]&&!drafts[q.id].done&&sc==="wait"?'<span class="tag ai">Claude 초안 있음</span>':""}${ST()&&sc==="wait"?(()=>{const wd=Math.floor((Date.now()-ms(q.createdAt))/864e5);return wd>=1?`<span class="tag late${wd>=3?" hot":""}">${wd}일째 대기</span>`:""})():""}<span class="sp"></span><time>${ago(q.createdAt)}</time></div>
     <div class="sheet"><h3>${esc(q.title)}</h3><p class="pv">${esc(q.body)}</p></div>
     <div class="qact"><span>${esc(nameOf(q))}</span><span class="sp"></span><span>답변 ${q.answerCount|0}</span>${(q.imageIds||[]).length?`<span>사진 ${q.imageIds.length}</span>`:""}</div></button>`}).join("")}</div>`;
+  if(isGrad())return intro("Graduate · 수료생","선생님께 1:1","수료를 축하해요. 수료 후에도 궁금한 건 언제든 선생님께 직접 물어보세요.<br>공부, 대학 생활, 진로 고민 무엇이든 좋아요. 이 대화는 선생님과 나만 볼 수 있어요.",stats)+
+  `<main class="gut">${notifBanner()}<div class="bank"><aside class="side">
+    <div><div class="sectitle">분류</div>${tree([["all","전체",base.length],...tsub.map(i=>[String(i),i===3?"선생님께 1:1":SUBJ[i]+" (수강 시절)",cnt(q=>q.subject===i)])],"subj")}</div>
+    <div><div class="sectitle">상태</div>${tree([["all","모든 대화",base.length],["wait","답변 대기",cnt(q=>stOf(q)[0]==="wait")],["done","답변 완료",cnt(q=>stOf(q)[0]==="done")],["solved","해결 완료",cnt(q=>stOf(q)[0]==="solved")]],"st")}</div>
+  </aside><div><div class="listbar"><input type="search" id="q" placeholder="제목·내용 검색" aria-label="검색" value="${esc(f.q)}"><button class="btn primary" data-ask>선생님께 묻기</button></div>${body}</div></div></main>`;
   return intro("Q&amp;A",ST()?"질문 게시판":"내 질문",ST()?"고1 내신 통합사회·한국사, 수능 통합사회":({"0,1":"고1 내신 통합사회·한국사","2":"수능 통합사회"}[mySubj().join()]||"고1 내신 통합사회·한국사, 수능 통합사회")+"<br>내 질문과 답변은 선생님·조교와 나만 볼 수 있어요.",stats)+
   `<main class="gut">${notifBanner()}${noticeBanners()}<div class="bank"><aside class="side">
-    <div><div class="sectitle">과목</div>${tree([["all","전체",base.length],...mySubj().map(i=>[String(i),SUBJ[i],cnt(q=>q.subject===i)])],"subj")}</div>
+    <div><div class="sectitle">과목</div>${tree([["all","전체",base.length],...tsub.map(i=>[String(i),i===3&&isGrad()?"선생님께 1:1":i!==3&&isGrad()?SUBJ[i]+" (수강 시절)":SUBJ[i],cnt(q=>q.subject===i)])],"subj")}</div>
     <div><div class="sectitle">상태</div>${tree([["all","모든 질문",base.length],["wait","답변 대기",cnt(q=>stOf(q)[0]==="wait")],["done","답변 완료",cnt(q=>stOf(q)[0]==="done")],["solved","해결 완료",cnt(q=>stOf(q)[0]==="solved")]],"st")}</div>
   </aside><div><div class="listbar"><input type="search" id="q" placeholder="제목·내용 검색 (예: 시장 실패, 흥선 대원군)" aria-label="검색" value="${esc(f.q)}">${ST()?"":'<button class="btn primary" data-ask>질문하기</button>'}</div>${body}</div></div></main>`;
 }
@@ -593,7 +601,7 @@ function detailView(q){
   const del=key=>armed===key?`<button class="btn danger sm" data-del="${key}">정말 삭제할까요?</button>`:`<button class="btn ghost sm" data-arm="${key}">삭제</button>`;
   return `<main class="gut detail" style="max-width:980px"><button class="btn" data-back style="margin-bottom:22px">← 목록으로</button>
   <article class="qcard sc${q.subject|0}${q.pinned?" pinned":""}">
-    <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span><span class="tag">${esc(KIND[q.kind|0])}</span><span class="tag ${sc}">${sl}</span><span class="sp"></span><span class="who byline">${q.anon&&!isTeacher?"":av(q.authorId,q.authorName,24,false)}${esc(nameOf(q))}</span><time>${ago(q.createdAt)}</time></div>
+    <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span>${(q.subject|0)===3?"":`<span class="tag">${esc(KIND[q.kind|0])}</span>`}<span class="tag ${sc}">${sl}</span><span class="sp"></span><span class="who byline">${q.anon&&!isTeacher?"":av(q.authorId,q.authorName,24,false)}${esc(nameOf(q))}</span><time>${ago(q.createdAt)}</time></div>
     <div class="sheet"><h2>${esc(q.title)}</h2><p class="body">${esc(q.body)}</p>${imgs(q.imageIds)}</div>
     ${isTeacher||mine?`<div class="qact"><button class="btn sm" data-solve>${q.solved?"해결 표시 취소":"해결됐어요"}</button>${isTeacher?`<button class="btn sm" data-pin>${q.pinned?"고정 해제":"맨 위에 고정"}</button>`:""}<span class="sp"></span>${del("q")}</div>`:""}
   </article>
@@ -601,7 +609,7 @@ function detailView(q){
   ${answers.length?answers.map(a=>`<div class="ans${a.teacher||a.ta?" t":""}"><div class="qmeta"><span class="who">${byline(a)}</span><span class="sp"></span><time>${ago(a.createdAt)}</time></div>
     <div class="sheet"><p class="body">${esc(a.body)}</p>${imgs(a.imageIds)}</div>${isTeacher||a.authorId===me.uid?`<div class="qact"><span class="sp"></span>${del("a:"+esc(a.id))}</div>`:""}</div>`).join(""):`<div class="empty" style="padding:36px 28px"><p>${ST()?"아직 답변이 없어요. 아래에서 답변을 달아 주세요.":"선생님이 확인하면 여기에 답변이 달려요."}</p></div>`}
   ${isTeacher&&drafts[q.id]&&!drafts[q.id].done?`<div class="draft"><div class="qmeta"><span class="who">Claude 초안</span><span class="tag ai">검토 후 등록하세요</span><span class="sp"></span><time>${ago(drafts[q.id].at)}</time></div><div class="sheet"><p class="body">${esc(drafts[q.id].body)}</p></div><div class="qact"><button class="btn primary sm" data-usedraft>답변 칸에 넣고 고치기</button><span class="sp"></span><button class="btn ghost sm" data-deldraft>초안 지우기</button></div></div>`:""}
-  <form class="panel stack composer" id="af"><label class="f">${isTeacher?"선생님 답변":isTA()?"조교 답변":"추가 질문 · 댓글"}<textarea id="ab" maxlength="4000" placeholder="${ST()?"핵심 개념 → 풀이 순서 → 비슷한 기출 포인트":"이해 안 되는 부분을 더 물어보거나, 고맙다는 말도 좋아요"}" required></textarea></label>
+  <form class="panel stack composer" id="af"><label class="f">${isTeacher?"선생님 답변":isTA()?"조교 답변":"추가 질문 · 댓글"}<textarea id="ab" maxlength="4000" placeholder="${q._c==="gq"?(isTeacher?"편하게 답장해 주세요":"더 하고 싶은 이야기를 이어서 적어 주세요"):ST()?"핵심 개념 → 풀이 순서 → 비슷한 기출 포인트":"이해 안 되는 부분을 더 물어보거나, 고맙다는 말도 좋아요"}" required></textarea></label>
     <div class="files" id="afiles"></div><div class="err" id="aerr"></div><div class="row"><button class="btn primary" type="submit">${ST()?"답변 등록":"댓글 등록"}</button></div></form>
   </section></main>`;
 }
@@ -998,7 +1006,7 @@ function tabs(){
   const un=unreadCount(),ub=un?`<span class="badge">${un}</span>`:"";
   const items=[["board","질문 게시판"+ub]];
   items.push(["notes","Notes"]);
-  if(isTeacher)items.push(["students","학생 관리"],["admin","승인 관리"+(n?`<span class="badge">${n}</span>`:"")]);else if(!isTA()){items[0]=["board","내 질문"+ub];items.push(["rec","내 기록"])}
+  if(isTeacher)items.push(["students","학생 관리"],["admin","승인 관리"+(n?`<span class="badge">${n}</span>`:"")]);else if(isGrad())items[0]=["board","선생님께 1:1"+ub];else if(!isTA()){items[0]=["board","내 질문"+ub];items.push(["rec","내 기록"])}
   t.innerHTML=items.map(([k,l])=>`<a href="#${k}" ${page===k||(k==="students"&&page==="stu")||(k==="notes"&&(page==="note"||page==="nwrite"))?'aria-current="page"':""}>${l}</a>`).join("");
 }
 function themeNow(){
@@ -1020,7 +1028,7 @@ function render(){
   if(page==="admin"&&isTeacher)app.innerHTML=adminView();
   else if(page==="students"&&isTeacher)app.innerHTML=studentsView();
   else if(page==="stu"&&isTeacher)app.innerHTML=studentView(openSid);
-  else if(page==="rec"&&!ST())app.innerHTML=recView();
+  else if(page==="rec"&&!ST()&&!isGrad())app.innerHTML=recView();
   else if(page==="profile")app.innerHTML=profileView();
   else if(page==="notes")app.innerHTML=notesView();
   else if(page==="note")app.innerHTML=noteView();
@@ -1055,15 +1063,27 @@ async function toJpeg(file){
 async function uploadAll(list,priv,viewer){const ids=[];for(const data of list){const r=await addDoc(collection(db,"images"),{data,ownerId:me.uid,at:serverTimestamp(),priv:!!priv,viewer:viewer||""});ids.push(r.id)}return ids}
 const errMsg=(e,el)=>{const x=$(el);if(x)x.textContent=e&&e.code==="permission-denied"?"권한이 없어 저장하지 못했어요. (승인이 취소됐거나 입력값이 규칙에 맞지 않아요)":"저장하지 못했어요. 잠시 후 다시 시도해 주세요."};
 
+/* ---------- 수료생 표시: 학생 관리의 '수료' 상태를 승인 명단(members)의 grad 로 맞춤 (선생님 접속 중에만) ---------- */
+function syncGrads(){
+  if(!isTeacher||!gradLoad.m||!gradLoad.s)return;
+  for(const [id,m] of Object.entries(members)){
+    if(m.status!=="approved"||m.role==="ta"||gradBusy.has(id))continue;
+    const want=(students[id]||{}).state==="done";if((m.grad===true)===want)continue;
+    gradBusy.add(id);updateDoc(doc(db,"members",id),{grad:want}).catch(()=>{}).finally(()=>gradBusy.delete(id));
+  }
+}
 /* ---------- 데이터 구독 ---------- */
-function clearSubs(){subs.forEach(u=>u());subs=[];if(progUnsub){progUnsub();progUnsub=null}students={};klasses={};prog=[];if(qUnsub){qUnsub();qUnsub=null}if(ansUnsub){ansUnsub();ansUnsub=null}qs=[];qPub=[];qMine=[];drafts={};answers=[];members={};notices={};posts=[];pilgi={lines:{},extra:{},more:""};presence={};profs={};profAsked=new Set();smsSaved=null;mines={};minesLoaded=false;myRec=undefined;mineFilled=false;seen=null;lastNew=new Set();reqs=[];entry=null;qLoaded=false;myMember=undefined;myReq=undefined;myBlocked=undefined;blockedList={};imgCache={}}
+function clearSubs(){subs.forEach(u=>u());subs=[];if(progUnsub){progUnsub();progUnsub=null}students={};klasses={};prog=[];if(qUnsub){qUnsub();qUnsub=null}if(gqUnsub){gqUnsub();gqUnsub=null}if(ansUnsub){ansUnsub();ansUnsub=null}qs=[];qPub=[];qMine=[];qGq=[];ansCol=null;gradLoad={m:false,s:false};drafts={};answers=[];members={};notices={};posts=[];pilgi={lines:{},extra:{},more:""};presence={};profs={};profAsked=new Set();smsSaved=null;mines={};minesLoaded=false;myRec=undefined;mineFilled=false;seen=null;lastNew=new Set();reqs=[];entry=null;qLoaded=false;myMember=undefined;myReq=undefined;myBlocked=undefined;blockedList={};imgCache={}}
 function startBoard(){
   if(qUnsub)return;
   loadSeen();lastNew=new Set();touchPresence();
   subs.push(onSnapshot(collection(db,"notices"),s=>{notices={};s.docs.forEach(d=>notices[d.id]=d.data());render()},()=>{}));
   subs.push(onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc"),limit(200)),s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
   subs.push(onSnapshot(doc(db,"board","pilgi"),s=>{const v=s.exists()?s.data():{};pilgi={lines:v.lines||{},extra:v.extra||{},more:v.more||""};cacheLines();if($("#pgov").classList.contains("on")&&!pgEdit)renderPg()},()=>{}));
-  const sortQ=()=>{const m=new Map();for(const x of [...qPub,...qMine])m.set(x.id,x);qs=[...m.values()].sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));const first=!qLoaded;qLoaded=true;checkNew(first);render()};
+  const sortQ=()=>{const m=new Map();for(const x of [...qPub,...qMine,...qGq])m.set(x.id,x);qs=[...m.values()].sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));const first=!qLoaded;qLoaded=true;if(openId&&inside()&&ansCol!==colOf(openId))watchAnswers();checkNew(first);render()};
+  const gqSub=qq=>{gqUnsub=onSnapshot(qq,s=>{qGq=s.docs.map(d=>({id:d.id,...d.data(),_c:"gq"}));sortQ()},()=>{})};
+  if(isTeacher)gqSub(query(collection(db,"gq"),orderBy("createdAt","desc"),limit(300)));
+  else if(isGrad())gqSub(query(collection(db,"gq"),where("authorId","==",me.uid)));
   if(ST()){qUnsub=onSnapshot(query(collection(db,"questions"),orderBy("createdAt","desc"),limit(500)),s=>{qPub=s.docs.map(d=>({id:d.id,...d.data()}));qMine=[];sortQ()},()=>{qLoaded=true;render()});
     if(isTeacher)subs.push(onSnapshot(collection(db,"drafts"),s=>{drafts={};s.docs.forEach(d=>drafts[d.id]=d.data());render()},()=>{}));
     else subs.push(onSnapshot(doc(db,"profiles",me.uid),s=>{if(s.exists())profs[me.uid]=s.data();else delete profs[me.uid];render()},()=>{}));}
@@ -1072,11 +1092,11 @@ function startBoard(){
     qUnsub=onSnapshot(query(collection(db,"questions"),where("authorId","==",me.uid)),s=>{qMine=s.docs.map(d=>({id:d.id,...d.data()}));qPub=[];sortQ()},()=>{qLoaded=true;render()});}
   watchAnswers();
 }
-function stopBoard(){if(qUnsub){qUnsub();qUnsub=null}if(ansUnsub){ansUnsub();ansUnsub=null}qs=[];qPub=[];qMine=[];answers=[];qLoaded=false}
+function stopBoard(){if(qUnsub){qUnsub();qUnsub=null}if(gqUnsub){gqUnsub();gqUnsub=null}if(ansUnsub){ansUnsub();ansUnsub=null}qs=[];qPub=[];qMine=[];qGq=[];ansCol=null;answers=[];qLoaded=false}
 function sync(){if(inside())startBoard();else stopBoard();render()}
 function watchAnswers(){
   if(ansUnsub){ansUnsub();ansUnsub=null}answers=[];
-  if(openId&&inside())ansUnsub=onSnapshot(query(collection(db,"questions",openId,"answers"),orderBy("createdAt","asc")),s=>{answers=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  ansCol=null;if(openId&&inside()){ansCol=colOf(openId);ansUnsub=onSnapshot(query(collection(db,ansCol,openId,"answers"),orderBy("createdAt","asc")),s=>{answers=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{})}
 }
 function watchProg(){
   if(progUnsub){progUnsub();progUnsub=null}prog=[];progReady=false;
@@ -1098,12 +1118,12 @@ if(auth){
     clearSubs();me=u;isTeacher=!!(u&&u.emailVerified&&u.email&&u.email.toLowerCase()===TEACHER_EMAIL.toLowerCase());ready=true;
     if(!u){render();return}
     if(isTeacher){
-      subs.push(onSnapshot(collection(db,"members"),s=>{members={};s.docs.forEach(d=>members[d.id]=d.data());render()},()=>{}));
+      subs.push(onSnapshot(collection(db,"members"),s=>{members={};s.docs.forEach(d=>members[d.id]=d.data());gradLoad.m=true;syncGrads();render()},()=>{}));
       subs.push(onSnapshot(query(collection(db,"requests"),orderBy("at","desc")),s=>{reqs=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
       subs.push(onSnapshot(query(collection(db,"applies"),orderBy("at","desc")),s=>{applies=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
       subs.push(onSnapshot(doc(db,"secret","entry"),s=>{entry=s.exists()?s.data():null;render()},()=>{}));
       subs.push(onSnapshot(doc(db,"secret","sms"),s=>{const v=s.exists()?s.data().tpl:null;smsSaved=Array.isArray(v)&&v.length?v.filter(x=>x&&typeof x.l==="string"&&typeof x.t==="string"):null;render()},()=>{}));
-      subs.push(onSnapshot(collection(db,"students"),s=>{students={};s.docs.forEach(d=>students[d.id]=d.data());render()},()=>{}));
+      subs.push(onSnapshot(collection(db,"students"),s=>{students={};s.docs.forEach(d=>students[d.id]=d.data());gradLoad.s=true;syncGrads();render()},()=>{}));
       subs.push(onSnapshot(collection(db,"blocked"),s=>{blockedList={};s.docs.forEach(d=>blockedList[d.id]=d.data());render()},()=>{}));
       subs.push(onSnapshot(collection(db,"profiles"),s=>{profs={};s.docs.forEach(d=>profs[d.id]=d.data());render()},()=>{}));
       subs.push(onSnapshot(collection(db,"mine"),s=>{mines={};s.docs.forEach(d=>mines[d.id]=d.data());minesLoaded=true;if(page==="stu"&&openSid&&progReady)syncMine(openSid,prog)},()=>{}));setTimeout(fillMine,6000);
@@ -1111,7 +1131,7 @@ if(auth){
       subs.push(onSnapshot(collection(db,"classes"),s=>{klasses={};s.docs.forEach(d=>klasses[d.id]=d.data());render()},()=>{}));
       sync();
     }else{
-      subs.push(onSnapshot(doc(db,"members",u.uid),s=>{const r0=myMember&&myMember.role;myMember=s.exists()?s.data():null;if(qUnsub&&((myMember&&myMember.role)||"")!==(r0||""))stopBoard();sync()},()=>{myMember=null;sync()}));
+      subs.push(onSnapshot(doc(db,"members",u.uid),s=>{const k=m=>((m&&m.role)||"")+"|"+(m&&m.grad===true?1:0),r0=k(myMember);myMember=s.exists()?s.data():null;if(qUnsub&&k(myMember)!==r0)stopBoard();sync()},()=>{myMember=null;sync()}));
       subs.push(onSnapshot(doc(db,"requests",u.uid),s=>{myReq=s.exists()?s.data():null;sync()},()=>{myReq=null;sync()}));
       subs.push(onSnapshot(doc(db,"blocked",u.uid),s=>{myBlocked=s.exists();sync()},()=>{myBlocked=false;sync()}));
     }
@@ -1130,7 +1150,9 @@ function openCompose(){
   form.target="q";form.files=[];
   try{const d=JSON.parse(localStorage.getItem("qa-draft")||"{}");$("#ft").value=d.t||"";$("#fb").value=d.b||"";form.subj=d.s|0;form.kind=d.k|0}catch(e){}
   if(f.subj!=="all")form.subj=+f.subj;
-  segs();files("#ffiles","q");$("#ferr").textContent="";$("#compose").classList.add("on");setTimeout(()=>$("#ft").focus(),30);
+  if(isGrad()){form.subj=3;form.kind=3}
+  segs();{const g=isGrad();$("#fsubj").closest(".f").style.display=g?"none":"";$("#fkind").closest(".f").style.display=g?"none":"";$("#ct").textContent=g?"선생님께 묻기":"질문 올리기";$("#qf p.small").innerHTML=g?'🔒 이 대화는 <b style="color:#111">선생님과 나만</b> 볼 수 있어요. 조교와 다른 학생에게는 보이지 않아요.':'🔒 내 질문과 답변은 <b style="color:#111">선생님·조교와 나만</b> 볼 수 있어요. 다른 학생에게는 보이지 않아요.';$("#ft").placeholder=g?"예: 대학 전공 공부가 걱정돼요":"예: 수요·공급 곡선 이동이 헷갈려요";$("#fb").placeholder=g?"공부, 대학 생활, 진로 고민 무엇이든 편하게 적어 주세요.":"교재 이름·쪽수, 문제 번호, 내가 생각한 풀이를 같이 적으면 더 빨리 답할 수 있어요.";$("#fsend").textContent=g?"보내기":"질문 등록"}
+  files("#ffiles","q");$("#ferr").textContent="";$("#compose").classList.add("on");setTimeout(()=>$("#ft").focus(),30);
 }
 const saveDraft=()=>{try{localStorage.setItem("qa-draft",JSON.stringify({t:$("#ft").value,b:$("#fb").value,s:form.subj,k:form.kind}))}catch(e){}};
 $("#ft").addEventListener("input",saveDraft);$("#fb").addEventListener("input",saveDraft);
@@ -1143,11 +1165,11 @@ $("#qf").addEventListener("submit",async e=>{
   busy=true;$("#fsend").disabled=true;$("#fsend").textContent="올리는 중…";
   try{
     const anon=false,ids=await uploadAll(form.files,true,me.uid);
-    await addDoc(collection(db,"questions"),{title:t,body:b,subject:form.subj,kind:form.kind,authorId:me.uid,authorName:anon?"익명 학생":(isTeacher?TEACHER_NAME:myMember.name),anon,private:true,imageIds:ids,createdAt:serverTimestamp(),status:"wait",solved:false,pinned:false,answerCount:0});
+    const g=isGrad();await addDoc(collection(db,g?"gq":"questions"),{title:t,body:b,subject:g?3:form.subj,kind:g?3:form.kind,authorId:me.uid,authorName:anon?"익명 학생":(isTeacher?TEACHER_NAME:myMember.name),anon,private:true,imageIds:ids,createdAt:serverTimestamp(),status:"wait",solved:false,pinned:false,answerCount:0});
     try{localStorage.removeItem("qa-draft")}catch(_){}
     $("#ft").value="";$("#fb").value="";close();
   }catch(err){errMsg(err,"#ferr")}
-  busy=false;$("#fsend").disabled=false;$("#fsend").textContent="질문 등록";
+  busy=false;$("#fsend").disabled=false;$("#fsend").textContent=isGrad()?"보내기":"질문 등록";
 });
 
 document.addEventListener("submit",async e=>{
@@ -1230,9 +1252,9 @@ document.addEventListener("submit",async e=>{
   busy=true;e.target.querySelector("[type=submit]").disabled=true;
   try{
     const anon=false,ids=await uploadAll(form.target==="a"?form.files:[],true,q.authorId);
-    await addDoc(collection(db,"questions",q.id,"answers"),{body:b,authorId:me.uid,authorName:anon?"익명 학생":(isTeacher?TEACHER_NAME:myMember.name),teacher:isTeacher,...(isTA()?{ta:true,aff:[myMember.school,myMember.dept].filter(Boolean).join(" ").slice(0,80)}:{}),anon,imageIds:ids,createdAt:serverTimestamp()});
+    await addDoc(collection(db,QC(q),q.id,"answers"),{body:b,authorId:me.uid,authorName:anon?"익명 학생":(isTeacher?TEACHER_NAME:myMember.name),teacher:isTeacher,...(isTA()?{ta:true,aff:[myMember.school,myMember.dept].filter(Boolean).join(" ").slice(0,80)}:{}),anon,imageIds:ids,createdAt:serverTimestamp()});
     const up={answerCount:increment(1),lastAt:serverTimestamp()};if(ST()&&q.status!=="answered")up.status="answered";
-    await updateDoc(doc(db,"questions",q.id),up);
+    await updateDoc(doc(db,QC(q),q.id),up);
     if(isTeacher&&drafts[q.id]&&!drafts[q.id].done)setDoc(doc(db,"drafts",q.id),{done:true,final:b,used:draftUsed.has(q.id),doneAt:serverTimestamp(),qtitle:q.title||"",qbody:q.body||"",subject:q.subject|0,kind:q.kind|0},{merge:true}).catch(()=>{});
     form.files=[];$("#ab").value="";$("#ab").blur();render();
   }catch(err){errMsg(err,"#aerr")}
@@ -1361,10 +1383,10 @@ document.addEventListener("click",async e=>{
       const m=members[id]||{},r=reqs.find(x=>x.id===id)||{};
       await setDoc(doc(db,"blocked",id),{name:m.name||r.name||"",email:m.email||r.email||"",at:serverTimestamp()});
       for(const q of qs.filter(x=>x.authorId===id)){
-        const as=await getDocs(collection(db,"questions",q.id,"answers"));
+        const as=await getDocs(collection(db,QC(q),q.id,"answers"));
         for(const a of as.docs){for(const i of a.data().imageIds||[])await deleteDoc(doc(db,"images",i)).catch(()=>{});await deleteDoc(a.ref)}
         for(const i of q.imageIds||[])await deleteDoc(doc(db,"images",i)).catch(()=>{});
-        await deleteDoc(doc(db,"drafts",q.id)).catch(()=>{});await deleteDoc(doc(db,"questions",q.id));
+        await deleteDoc(doc(db,"drafts",q.id)).catch(()=>{});await deleteDoc(doc(db,QC(q),q.id));
       }
       const pg=await getDocs(collection(db,"students",id,"progress"));for(const g of pg.docs)await deleteDoc(g.ref);
       await deleteDoc(doc(db,"students",id)).catch(()=>{});await deleteDoc(doc(db,"mine",id)).catch(()=>{});await deleteDoc(doc(db,"profiles",id)).catch(()=>{});await deleteDoc(doc(db,"requests",id)).catch(()=>{});await deleteDoc(doc(db,"members",id));
@@ -1381,15 +1403,15 @@ document.addEventListener("click",async e=>{
   else if(d.del){
     const q=qs.find(x=>x.id===openId);armed=null;if(!q)return;
     try{
-      if(d.del==="q"){await deleteDoc(doc(db,"questions",q.id));if(isTeacher)deleteDoc(doc(db,"drafts",q.id)).catch(()=>{});for(const i of q.imageIds||[])deleteDoc(doc(db,"images",i)).catch(()=>{});location.hash="board"}
-      else{const aid=d.del.slice(2),a=answers.find(x=>x.id===aid);await deleteDoc(doc(db,"questions",q.id,"answers",aid));
+      if(d.del==="q"){await deleteDoc(doc(db,QC(q),q.id));if(isTeacher)deleteDoc(doc(db,"drafts",q.id)).catch(()=>{});for(const i of q.imageIds||[])deleteDoc(doc(db,"images",i)).catch(()=>{});location.hash="board"}
+      else{const aid=d.del.slice(2),a=answers.find(x=>x.id===aid);await deleteDoc(doc(db,QC(q),q.id,"answers",aid));
         const up={answerCount:increment(-1)};if(ST())up.status=answers.some(x=>x.id!==aid&&(x.teacher||x.ta))?"answered":"wait";
-        await updateDoc(doc(db,"questions",q.id),up).catch(()=>{});for(const i of (a&&a.imageIds)||[])deleteDoc(doc(db,"images",i)).catch(()=>{})}
+        await updateDoc(doc(db,QC(q),q.id),up).catch(()=>{});for(const i of (a&&a.imageIds)||[])deleteDoc(doc(db,"images",i)).catch(()=>{})}
     }catch(err){render()}
   }
   else if(d.solve!==undefined||d.pin!==undefined){
     const q=qs.find(x=>x.id===openId);if(!q)return;
-    try{await updateDoc(doc(db,"questions",q.id),d.solve!==undefined?{solved:!q.solved}:{pinned:!q.pinned})}catch(err){}
+    try{await updateDoc(doc(db,QC(q),q.id),d.solve!==undefined?{solved:!q.solved}:{pinned:!q.pinned})}catch(err){}
   }
 });
 $("#logout").addEventListener("click",()=>signOut(auth));
