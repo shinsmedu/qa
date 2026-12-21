@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2plaD1ujg5HFxNUPPVoYLZPx3hX8Q2H34LIXEwE42O4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yTXNnJQVII9YgjjHqs+9Q/+P3foVRjDJ4GSoJCbLu8o=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -448,7 +448,7 @@ body[data-th="2"] .intro::before{width:600px!important;height:440px!important;bo
 :root{--ui:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;--muted:#767674;--muted-2:#8d8d8a;--ease:cubic-bezier(.22,.8,.24,1);
  --card:0 1px 2px #1111110a,0 10px 30px -18px #11111124}
 body{background:#fbfbfa;letter-spacing:-.01em}
-::selection{background:#111;color:#fff}
+::selection{background:#1111111f}
 /* 메뉴 */
 .top{min-height:72px;flex-wrap:nowrap}
 .topr{flex-wrap:nowrap;gap:20px}
@@ -498,7 +498,6 @@ button.qcard{transition:transform .3s var(--ease),box-shadow .3s var(--ease),bor
 .listbar input[type=search]{border:1px solid #e2e2df;border-radius:14px;padding:12px 16px 12px 44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.2 12.2L16 16'/%3E%3C/svg%3E") 16px 50% no-repeat;transition:border-color .2s,box-shadow .2s}
 .listbar input[type=search]:focus{border:1px solid #111;padding:12px 16px 12px 44px;box-shadow:0 0 0 4px #1111110d}
 .btn{font-weight:500;transition:background .2s,border-color .2s,color .2s,transform .15s}
-.btn:active:not(:disabled){transform:scale(.97)}
 .tree button{color:#444}
 /* 나눠 보는 탭: 검은 칸·밑줄도 미끄러짐 */
 .stabs,.seg.sw{position:relative}
@@ -510,7 +509,44 @@ button.qcard{transition:transform .3s var(--ease),box-shadow .3s var(--ease),bor
 @media(max-width:700px){.intro{padding-block:40px 32px}.stats{margin-top:26px;flex-wrap:nowrap}.stats>div{padding:2px 16px}.stats b{font-size:23px;white-space:nowrap}.stats span{font-size:11.5px;word-break:keep-all}.seg.sw button{padding:7px 14px}.notice{flex-wrap:wrap}.notice p{flex:1 1 200px}}
 input:not([type]){border:1px solid #e3e3e3;background:#fff;border-radius:12px;padding:10px 12px;width:100%;font-size:16px;color:#222}
 @media(max-width:700px){.tabs{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 22px),#0000);padding-right:18px}.nbar{flex-wrap:nowrap}.nbar>span:first-child{flex:1 1 auto}.nbar .sp{display:none}}
-@media(prefers-reduced-motion:reduce){html[data-h=a] body .intro::after{animation:none}.btn:active:not(:disabled){transform:none}}
+@media(prefers-reduced-motion:reduce){html[data-h=a] body .intro::after{animation:none}}
+/* ===== 움직임: 디자인은 그대로, 누르고 옮길 때만 반응 ===== */
+:root{--spring:cubic-bezier(.34,1.7,.5,1)}
+/* 1 버튼 눌림: 0.94로 줄었다가 튕기듯 돌아옴 */
+.btn,.seg button,.chips button,.kchip,.fold,.who-top .av{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .45s var(--spring),translate .35s var(--ease)}
+.btn:active:not(:disabled),.seg button:active,.chips button:active,.kchip:active,.who-top:active .av{transform:scale(.94);transition-duration:.2s,.2s,.2s,.2s,.08s,.35s}
+.fold:active,button.qcard:active,.ncard:active{transform:scale(.985);transition-duration:.08s}
+/* 6 마우스 조명 */
+.qcard,.ncard,.fold,.btn.primary,.bulk{position:relative}
+.bulk,.btn.primary{overflow:hidden}
+.lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--glow,#1111110d),transparent 70%)}
+.btn.primary.lit::after{background:radial-gradient(70px circle at var(--mx,50%) var(--my,50%),#ffffff4d,transparent 75%)}
+.bulk.lit::after{background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#ffffff2e,transparent 72%)}
+.sc0{--glow:color-mix(in srgb,var(--s0) 13%,#fff0)}.sc1{--glow:color-mix(in srgb,var(--s1) 14%,#fff0)}.sc2{--glow:color-mix(in srgb,var(--s2) 12%,#fff0)}.sc3{--glow:color-mix(in srgb,var(--s3) 13%,#fff0)}
+.lit:hover::after{opacity:1}
+/* 7 아이콘 변신: + 가 × 로 돌아감 */
+.pm{display:inline-block;font-style:normal;margin-right:4px;transform:rotate(0)}.pm.x{transform:rotate(45deg)}
+/* 8 펼쳐지는 버튼 (폰) */
+[data-ask] .pl{display:none}
+@media(max-width:700px){
+ .listbar [data-ask]{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;padding:0 21px;transition:padding .35s var(--ease),transform .45s var(--spring)}
+ [data-ask] .pl{display:block;font-size:22px;font-weight:300;line-height:1;margin-top:-2px}
+ [data-ask] .tx{display:block;overflow:hidden;white-space:nowrap;max-width:6em;padding-left:9px;transition:max-width .35s var(--ease),padding .35s var(--ease),opacity .2s}
+ body.mini .listbar [data-ask]{padding:0}body.mini [data-ask] .tx{max-width:0;padding-left:0;opacity:0}}
+/* 12 중간에 되돌리기: 창이 열리는 도중에도 바로 닫힘 */
+.ov{display:flex;visibility:hidden;opacity:0;transition:opacity .24s ease,visibility 0s .24s}
+.ov.on{visibility:visible;opacity:1;transition:opacity .24s ease,visibility 0s}
+.ov>.modal,.ov.lb>img{transform:translateY(18px) scale(.975);transition:transform .38s var(--ease)}
+.ov.on>.modal,.ov.lb.on>img{transform:none}
+@starting-style{.ov.on{opacity:0}.ov.on>.modal{transform:translateY(18px) scale(.975)}}
+/* 13 삭제 되돌리기 */
+#undo{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:18px;background:#111;color:#fff;border-radius:999px;padding:7px 9px 7px 22px;font-size:14px;white-space:nowrap;box-shadow:0 14px 40px #0000003d;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .4s var(--ease),opacity .25s,visibility 0s .4s}
+#undo.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s var(--spring),opacity .2s}
+#undo button{border:0;background:#ffffff1f;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px}#undo button:hover{background:#ffffff33}
+@media(max-width:700px){#undo{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.stats b{font-variant-numeric:tabular-nums}
+html[data-mo=off] .btn:active,html[data-mo=off] .fold:active,html[data-mo=off] button.qcard:active{transform:none}
+html[data-mo=off] .ov>.modal,html[data-mo=off] .ov>img{transform:none;transition:none}
 </style>
 </head>
 <body>
@@ -667,17 +703,44 @@ function gateView(g){
 /* ---------- 오픈소스 도구 (vendor.js · 필요할 때만 불러옴) ----------
    canvas-confetti(ISC) · driver.js(MIT) · Fuse.js(Apache-2.0) · uPlot(MIT) — 라이선스 전문은 vendor.js 머리말 */
 let _V=null,VL=null;const V=()=>_V||(_V=import("./vendor.js?v=1").then(m=>(VL=m)).catch(e=>{_V=null;throw e}));
-const reduceMo=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* 움직임 설정: 프로필에서 켜기/끄기. 고르지 않았으면 기기의 '동작 줄이기'를 따름 (선생님 계정은 켜짐) */
+let moPref="";try{moPref=localStorage.getItem("mo")||""}catch(e){}
+const reduceMo=()=>moPref==="off"||(moPref!=="on"&&!isTeacher&&!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
 const CF=["#2f7f73","#6a55c2","#c0384c","#7fd8ea","#ffd166"];
 async function celebrate(){if(reduceMo())return;try{const {confetti}=await V();const o={colors:CF,zIndex:9999,disableForReducedMotion:true};
   confetti({...o,particleCount:110,spread:75,startVelocity:42,origin:{y:.62}});setTimeout(()=>{confetti({...o,particleCount:55,angle:60,spread:58,origin:{x:0,y:.72}});confetti({...o,particleCount:55,angle:120,spread:58,origin:{x:1,y:.72}})},230)}catch(e){}}
 /* 목록 부드럽게 움직이기 (AutoAnimate와 같은 FLIP 방식): 같은 화면에서 다시 그릴 때 data-ak 항목의 위치 변화·새 항목을 애니메이션 */
 let flipPage="";
-function flipStart(){if(reduceMo())return null;const m=new Map();document.querySelectorAll("#app [data-ak]").forEach(el=>m.set(el.dataset.ak,el.getBoundingClientRect()));return {pg:flipPage,m}}
+const EZ="cubic-bezier(.22,.8,.24,1)";
+function flipStart(){if(reduceMo())return null;const m=new Map();document.querySelectorAll("#app [data-ak]").forEach(el=>m.set(el.dataset.ak,{r:el.getBoundingClientRect(),el}));return {pg:flipPage,m}}
 function flipEnd(fs){const pg=page+"|"+(openId||"")+"|"+(openT||"");const same=fs&&fs.pg===pg&&fs.m.size;flipPage=pg;if(!same)return;
-  document.querySelectorAll("#app [data-ak]").forEach(el=>{const o=fs.m.get(el.dataset.ak);if(!el.animate)return;
-    if(o){const r=el.getBoundingClientRect(),dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>2||Math.abs(dy)>2)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.7,.2,1)"})}
-    else el.animate([{opacity:0,transform:"translateY(8px) scale(.98)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"})})}
+  const now=new Set();
+  document.querySelectorAll("#app [data-ak]").forEach(el=>{now.add(el.dataset.ak);const o=fs.m.get(el.dataset.ak);if(!el.animate)return;
+    if(o){const r=el.getBoundingClientRect(),dx=o.r.left-r.left,dy=o.r.top-r.top;if(Math.abs(dx)>2||Math.abs(dy)>2)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,easing:EZ})}
+    else el.animate([{opacity:0,transform:"translateY(8px) scale(.98)"},{opacity:1,transform:"none"}],{duration:320,easing:EZ})});
+  let n=0;fs.m.forEach((o,k)=>{const r=o.r;if(now.has(k)||o.el.isConnected||o.el.tagName==="TR"||n>7||r.bottom<0||r.top>innerHeight||!r.height)return;n++;
+    const g=o.el;g.removeAttribute("data-ak");g.setAttribute("aria-hidden","true");g.inert=true;g.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:3;pointer-events:none;background:#fff`;document.body.append(g);
+    const a=g.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(.94)"}],{duration:180,easing:"ease-out",fill:"forwards"});a.onfinish=a.oncancel=()=>g.remove()})}
+/* 7 + ↔ × */
+const pmAt={};function pmTurn(){document.querySelectorAll("#app .pm").forEach(el=>{const k=el.dataset.pm,x=el.classList.contains("x");if(pmAt[k]!==undefined&&pmAt[k]!==x&&!reduceMo())el.animate([{transform:`rotate(${x?0:45}deg)`},{transform:`rotate(${x?45:0}deg)`}],{duration:380,easing:"cubic-bezier(.34,1.7,.5,1)"});pmAt[k]=x})}
+/* 13 삭제 되돌리기: 화면에서 먼저 빼고 5초 뒤에 실제로 지움 */
+const hid=new Set();let soft=null;
+function softDel(key,run){flushDel();hid.add(key);armed=null;soft={key,run};let u=$("#undo");if(!u){u=document.createElement("div");u.id="undo";u.setAttribute("role","status");u.innerHTML='<span>삭제했어요</span><button type="button" data-undo>되돌리기</button>';document.body.append(u);u.getBoundingClientRect()}
+  u.classList.add("on");soft.t=setTimeout(flushDel,5000);render()}
+function endUndo(){const u=$("#undo");if(u)u.classList.remove("on")}
+function flushDel(){const x=soft;if(!x)return;soft=null;clearTimeout(x.t);endUndo();Promise.resolve().then(x.run).catch(()=>{hid.delete(x.key);render()}).then(()=>setTimeout(()=>hid.delete(x.key),1500))}
+document.addEventListener("click",e=>{if(e.target.closest("[data-undo]")&&soft){clearTimeout(soft.t);hid.delete(soft.key);soft=null;endUndo();render()}});
+addEventListener("pagehide",()=>flushDel());
+const dropHid=()=>hid.forEach(k=>document.querySelectorAll(`#app [data-ak="${k}"]`).forEach(x=>x.remove()));
+/* 5 자석 버튼 · 6 마우스 조명 (마우스를 쓰는 기기만) */
+if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches){let mag=null;const off=()=>{if(mag){mag.style.translate="";mag=null}};
+  document.addEventListener("pointermove",e=>{const T=e.target;if(!T.closest)return;const c=T.closest(".btn.primary,.bulk,button.qcard,.ncard,.fold");
+    if(c){const r=c.getBoundingClientRect();if(!c.classList.contains("lit"))c.classList.add("lit");c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}
+    const b=T.closest(".btn.primary,.gbtn");if(b!==mag)off();if(b&&!b.disabled&&!reduceMo()){mag=b;const r=b.getBoundingClientRect(),q=v=>Math.max(-1,Math.min(1,v));b.style.translate=`${(q((e.clientX-r.left-r.width/2)/(r.width/2))*5).toFixed(1)}px ${(q((e.clientY-r.top-r.height/2)/(r.height/2))*3).toFixed(1)}px`}},{passive:true});
+  document.addEventListener("pointerleave",off)}
+document.addEventListener("touchstart",()=>{},{passive:true});
+/* 8 폰: 내려 읽는 동안 '질문하기'가 + 로 접히고, 올리면 펼쳐짐 */
+{let y0=0;addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-y0)<8)return;document.body.classList.toggle("mini",y>y0&&y>140);y0=y},{passive:true})}
 function afterRender(){if(!inside())return;drawCharts();
   if(page==="t"&&!isTeacher&&me){const t=tests.find(x=>x.id===openT),s=t&&tsubs.find(x=>x.tid===t.id);if(t&&t.released&&t.key&&s&&tScore(s.ans,t.key,t.pts)>=(t.pass|0)){const k="cf:"+me.uid+":"+t.id;try{if(!localStorage.getItem(k)){localStorage.setItem(k,"1");celebrate()}}catch(e){}}}
   maybeTour()}
@@ -738,7 +801,7 @@ function boardView(mode){
   `<main class="gut">${notifBanner()}${noticeBanners()}<div class="bank"><aside class="side">
     <div><div class="sectitle">과목</div>${tree([["all","전체",base.length],...tsub.map(i=>[String(i),i===3&&isGrad()?"선생님께 1:1":i!==3&&isGrad()?SUBJ[i]+" (수강 시절)":SUBJ[i],cnt(q=>q.subject===i)])],"subj")}</div>
     <div><div class="sectitle">상태</div>${tree([["all","모든 질문",base.length],["wait","답변 대기",cnt(q=>stOf(q)[0]==="wait")],["done","답변 완료",cnt(q=>stOf(q)[0]==="done")],["solved","해결 완료",cnt(q=>stOf(q)[0]==="solved")]],"st")}</div>
-  </aside><div><div class="listbar"><input type="search" id="q" placeholder="제목·내용 검색 (예: 시장 실패, 흥선 대원군)" aria-label="검색" value="${esc(f.q)}">${ST()?"":'<button class="btn primary" data-ask>질문하기</button>'}</div>${body}</div></div></main>`;
+  </aside><div><div class="listbar"><input type="search" id="q" placeholder="제목·내용 검색 (예: 시장 실패, 흥선 대원군)" aria-label="검색" value="${esc(f.q)}">${ST()?"":'<button class="btn primary" data-ask><span class="pl" aria-hidden="true">+</span><span class="tx">질문하기</span></button>'}</div>${body}</div></div></main>`;
 }
 function detailView(q){
   const[sc,sl]=stOf(q),mine=q.authorId===me.uid;
@@ -822,7 +885,7 @@ function noticeForm(){
 }
 function noticeAdmin(){
   const list=Object.entries(notices).sort((a,b)=>ms(b[1].at)-ms(a[1].at));if(!list.length)return"";
-  return `<div class="nadmin"><div class="sectitle" style="margin:0 0 8px">올린 공지 ${list.length}</div>${list.map(([id,n])=>`<div class="nrow${liveNotice(n)?"":" off"}"><p>${esc(n.text)}</p><span class="small">${(n.cls||[]).length?(n.cls||[]).map(c=>klasses[c]?esc(klasses[c].name):"(삭제된 반)").join(", "):"전체"} · ${n.until?n.until+"까지":"계속"}${liveNotice(n)?"":" · 기간 끝남"}</span>${armed==="nd:"+id?`<button class="btn danger sm" data-ndel="${esc(id)}">지울까요?</button>`:`<button class="btn ghost sm" data-arm="nd:${esc(id)}">지우기</button>`}</div>`).join("")}</div>`;
+  return `<div class="nadmin"><div class="sectitle" style="margin:0 0 8px">올린 공지 ${list.length}</div>${list.map(([id,n])=>`<div class="nrow${liveNotice(n)?"":" off"}" data-ak="nd${esc(id)}"><p>${esc(n.text)}</p><span class="small">${(n.cls||[]).length?(n.cls||[]).map(c=>klasses[c]?esc(klasses[c].name):"(삭제된 반)").join(", "):"전체"} · ${n.until?n.until+"까지":"계속"}${liveNotice(n)?"":" · 기간 끝남"}</span><button class="btn ghost sm" data-nsoft="${esc(id)}">지우기</button></div>`).join("")}</div>`;
 }
 function klassBar(act){
   const cnt=id=>act.filter(x=>(x.s.classes||[]).includes(id)).length;
@@ -832,7 +895,7 @@ function klassBar(act){
   if(armed==="newk")form=`<form class="kform" id="kf" data-keep autocomplete="off"><input type="text" id="kname" maxlength="40" required placeholder="반 이름 (예: 2026 겨울 고1 통사 A반)"><select id="ksubj" aria-label="과목"><option value="-1">과목 공통</option>${SUBJ.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><button class="btn primary sm" type="submit">반 만들기</button><button class="btn ghost sm" type="button" data-arm="">취소</button></form>`;
   else if(armed==="addst")form=`<form class="kform add" id="nf" data-keep autocomplete="off"><input type="text" id="nname" maxlength="20" required placeholder="이름"><input type="text" id="nschool" maxlength="40" placeholder="학교 (예: 한빛고등학교)"><select id="ngrade" aria-label="학년">${[1,2,3,4].map(g=>`<option value="${g}">${GRADE[g]}</option>`).join("")}</select><select id="ncls" aria-label="수업">${CLS.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}</select>${kList().length?`<select id="nk" aria-label="반"><option value="">반 없음</option>${kList().map(([id,k])=>`<option value="${esc(id)}" ${sf.k===id?"selected":""}>${esc(k.name)}</option>`).join("")}</select>`:""}<button class="btn primary sm" type="submit">학생 추가</button><button class="btn ghost sm" type="button" data-arm="">취소</button><p class="small" style="margin:0;flex-basis:100%">사이트에 가입하지 않은 학생(예: 과외만 하는 학생)도 진도·납부를 관리할 수 있어요. 게시판 질문은 가입해야 쓸 수 있어요.</p></form>`;
   else if(cur&&armed==="editk")form=`<form class="kform" id="kef" data-keep autocomplete="off"><input type="text" id="kename" maxlength="40" required value="${esc(cur.name)}"><select id="kesubj" aria-label="과목"><option value="-1">과목 공통</option>${SUBJ.map((x,i)=>`<option value="${i}" ${(cur.subj??-1)===i?"selected":""}>${x}</option>`).join("")}</select><button class="btn primary sm" type="submit">저장</button><button class="btn ghost sm" type="button" data-arm="">취소</button></form>`;
-  return `<div class="klasses"><span class="small" style="margin-right:4px">반</span>${kb("all","전체",act.length)}${kList().map(([id,k])=>kb(id,esc(k.name),cnt(id),"k"+(k.subj??-1))).join("")}<button class="kchip add" data-arm="newk">+ 반 만들기</button><span class="sp" style="flex:1"></span><button class="btn sm" data-arm="addst">+ 학생 직접 추가</button></div>
+  return `<div class="klasses"><span class="small" style="margin-right:4px">반</span>${kb("all","전체",act.length)}${kList().map(([id,k])=>kb(id,esc(k.name),cnt(id),"k"+(k.subj??-1))).join("")}<button class="kchip add" data-arm="${armed==="newk"?"":"newk"}"><i class="pm${armed==="newk"?" x":""}" data-pm="newk">+</i>반 만들기</button><span class="sp" style="flex:1"></span><button class="btn sm" data-arm="${armed==="addst"?"":"addst"}"><i class="pm${armed==="addst"?" x":""}" data-pm="addst">+</i>학생 직접 추가</button></div>
   ${cur&&armed!=="editk"?`<div class="kinfo kcode"><span class="small">반 입장 코드</span>${cur.code?`<span class="code">${esc(cur.code)}</span><button class="btn sm" data-kccopy>복사</button>`:'<span class="small">아직 없어요</span>'}<button class="btn ghost sm" data-kcnew>${cur.code?"새 코드로 바꾸기":"반 입장 코드 만들기"}</button><span class="sp" style="flex:1"></span><span class="small">이 코드로 신청한 학생은 승인할 때 이 반에 자동으로 들어가요</span></div>`:""}
   ${cur&&armed!=="editk"?`<div class="kinfo"><b>${esc(cur.name)}</b><span class="small">${cur.subj>=0?esc(SUBJ[cur.subj]):"과목 공통"} · ${cnt(sf.k)}명</span><span class="sp" style="flex:1"></span><span class="small">학생을 체크하고 위 바에서 ‘반에 넣기’로 추가해요</span><button class="btn ghost sm" data-arm="editk">이름 바꾸기</button>${armed==="delk"?`<button class="btn danger sm" data-kdel>반을 삭제할까요? (학생 기록은 그대로)</button>`:`<button class="btn ghost sm" data-arm="delk">반 삭제</button>`}</div>`:""}
   ${form}`;
@@ -870,7 +933,7 @@ function studentsView(){
   }
   const rows=list.map(x=>{const p=x.s.pay&&x.s.pay[ym],l=x.s.last;
     const st=isDone(x)?`<span class="small">${dotDate(x.s.doneAt||"").slice(2)}</span>`:(x.s.fee|0)<=0&&!p?'<span class="tag">수강료 미설정</span>':paidIn(x.s,ym)?`<span class="tag done">납부 ${dotDate(p.date).slice(5)}</span>`:'<span class="tag wait">미납</span>';
-    return `<tr>${doneTab?"":`<td class="ck"><input type="checkbox" data-pick="${esc(x.id)}" ${pick.has(x.id)?"checked":""} aria-label="${esc(x.m.name)} 선택"></td>`}<td data-l="이름"><button class="lnk byline" data-sopen="${esc(x.id)}">${av(x.id,x.m.name,24,false)}${esc(x.m.name)}</button>${x.m.manual?' <span class="small" title="사이트에 가입하지 않고 직접 추가한 학생">직접 추가</span>':""}</td><td data-l="학교·학년">${esc(who(x.m))}</td><td data-l="과정 · 반">${grpTag(x)} ${kTags(x.s)}</td>${doneTab?`<td data-l="폴더">${x.s.folder?`<span class="tag">${esc(x.s.folder)}</span>`:'<span class="small">미분류</span>'}</td>`:`<td class="c" data-l="수업">${esc(CLS[x.m.cls|0])}</td><td class="c" data-l="월 수강료">${(x.s.fee|0)>0?won(x.s.fee):"-"}</td>`}<td class="c" data-l="${doneTab?"수료일":mon+" 납부"}">${st}</td><td data-l="최근 진도">${l?`<span class="small">${dotDate(l.date).slice(5)}</span> ${esc(l.range)}`:'<span class="small">기록 없음</span>'}</td><td class="c" data-l="최근 접속"><span class="small">${x.m.manual?"-":seenAgo(x.id)}</span></td><td style="text-align:right"><button class="btn sm" data-sopen="${esc(x.id)}">관리</button></td></tr>`}).join("");
+    return `<tr data-ak="s${esc(x.id)}">${doneTab?"":`<td class="ck"><input type="checkbox" data-pick="${esc(x.id)}" ${pick.has(x.id)?"checked":""} aria-label="${esc(x.m.name)} 선택"></td>`}<td data-l="이름"><button class="lnk byline" data-sopen="${esc(x.id)}">${av(x.id,x.m.name,24,false)}${esc(x.m.name)}</button>${x.m.manual?' <span class="small" title="사이트에 가입하지 않고 직접 추가한 학생">직접 추가</span>':""}</td><td data-l="학교·학년">${esc(who(x.m))}</td><td data-l="과정 · 반">${grpTag(x)} ${kTags(x.s)}</td>${doneTab?`<td data-l="폴더">${x.s.folder?`<span class="tag">${esc(x.s.folder)}</span>`:'<span class="small">미분류</span>'}</td>`:`<td class="c" data-l="수업">${esc(CLS[x.m.cls|0])}</td><td class="c" data-l="월 수강료">${(x.s.fee|0)>0?won(x.s.fee):"-"}</td>`}<td class="c" data-l="${doneTab?"수료일":mon+" 납부"}">${st}</td><td data-l="최근 진도">${l?`<span class="small">${dotDate(l.date).slice(5)}</span> ${esc(l.range)}`:'<span class="small">기록 없음</span>'}</td><td class="c" data-l="최근 접속"><span class="small">${x.m.manual?"-":seenAgo(x.id)}</span></td><td style="text-align:right"><button class="btn sm" data-sopen="${esc(x.id)}">관리</button></td></tr>`}).join("");
   const allPicked=list.length&&list.every(x=>pick.has(x.id));
   return intro("Students","학생 관리","진도, 수강료 납부, 연락처와 메모를 관리해요. 끝까지 마친 학생은 체크해서 수료 폴더로 옮기고, 중간에 그만둔 학생은 삭제하면 돼요. 이 기록은 선생님만 볼 수 있어요.",
     `<div class="stats">${[[act.length,"수강 중"],[unpaid.length,mon+" 미납"],[won(sum),mon+" 납부 합계"],[fin.length,"수료생"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`)+
@@ -894,7 +957,7 @@ function studentView(id){
     <td data-l="납부일"><input type="date" class="pdate" value="${esc(p.date||"")}"></td>
     <td data-l="메모"><input type="text" class="pmemo" maxlength="60" value="${esc(p.memo||"")}" placeholder="계좌이체, 현금 등"></td>
     <td style="text-align:right;white-space:nowrap">${paid?"":`<button class="btn primary sm" data-ptoday="${ym}">오늘 납부</button> `}<button class="btn sm" data-psave="${ym}">저장</button>${paid?(armed==="p:"+ym?` <button class="btn danger sm" data-pclear="${ym}">정말 지울까요?</button>`:` <button class="btn ghost sm" data-arm="p:${ym}">지우기</button>`):""}</td></tr>`}).join("");
-  const progList=prog.length?`<div class="plist">${prog.map(g=>`<div class="pitem"><div class="qmeta"><span class="tag subj s${g.subj|0}">${esc(SUBJ[g.subj|0])}</span><span class="sp"></span><time>${dotDate(g.date)}</time></div><div class="sheet"><b>${esc(g.range)}</b>${g.memo?`<p class="body" style="margin-top:6px">${esc(g.memo)}</p>`:""}</div><div class="qact"><span class="sp"></span>${armed==="g:"+g.id?`<button class="btn danger sm" data-gdel="${esc(g.id)}">정말 삭제할까요?</button>`:`<button class="btn ghost sm" data-arm="g:${esc(g.id)}">삭제</button>`}</div></div>`).join("")}</div>`:`<div class="empty" style="padding:36px 28px"><p>아직 진도 기록이 없어요. 위에서 첫 수업을 기록해 보세요.</p></div>`;
+  const progList=prog.length?`<div class="plist">${prog.map(g=>`<div class="pitem" data-ak="g${esc(g.id)}"><div class="qmeta"><span class="tag subj s${g.subj|0}">${esc(SUBJ[g.subj|0])}</span><span class="sp"></span><time>${dotDate(g.date)}</time></div><div class="sheet"><b>${esc(g.range)}</b>${g.memo?`<p class="body" style="margin-top:6px">${esc(g.memo)}</p>`:""}</div><div class="qact"><span class="sp"></span><button class="btn ghost sm" data-gsoft="${esc(g.id)}">삭제</button></div></div>`).join("")}</div>`:`<div class="empty" style="padding:36px 28px"><p>아직 진도 기록이 없어요. 위에서 첫 수업을 기록해 보세요.</p></div>`;
   return intro(done?"Graduate · 수료생":"Student",esc(m.name),`${grpOf(gr)?esc(grpOf(gr))+" · ":""}${esc(clsTxt(m))} · ${esc(who(m))}${m.region?" ("+esc(m.region)+")":""}<br><span class="small">${m.manual?"직접 추가한 학생 · 사이트 미가입":esc(m.email||"")+(presence[id]?" · 최근 접속 "+seenAgo(id):"")}</span>`,
     `<div class="stats">${[[fee>0?won(fee):"-","월 수강료"],done?[dotDate(s.doneAt||"").slice(2)||"-","수료일"]:[paidIn(s,ymOf(new Date()))?"납부":"미납",(new Date().getMonth()+1)+"월 납부"],[prog.length,"진도 기록"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`)+
   `<main class="gut stack" style="gap:48px"><div><button class="btn" data-sback>← 학생 목록</button></div>
@@ -1059,7 +1122,7 @@ function profileView(){
   return intro("Profile","프로필","프로필 사진을 정할 수 있어요. 사진은 항상 동그랗게 보여요."+(isTeacher?" 선생님 사진은 답변 옆에 학생들에게 보여요.":isTA()?" 조교 사진은 답변 옆에 학생들에게 보여요.":" 내 사진은 나와 선생님·조교만 볼 수 있어요."),"")+
   `<main class="gut stack" style="gap:36px"><section class="panel"><div class="profbox">${av(me.uid,name,120,ST())}
     <div class="info"><b>${esc(name)}</b><span class="small">${esc(sub)}</span>
-      <div class="row" style="margin-top:8px"><label class="btn primary sm" style="cursor:pointer">사진 고르기<input type="file" id="avfile" accept="image/*" hidden></label>${has?'<button class="btn ghost sm" data-avdel>기본 이미지로</button>':""}<span class="small" id="avmsg"></span></div><div class="row">${tourBtn.replace(' style="margin-top:12px"',"")}<button class="btn ghost sm" data-out>로그아웃</button></div></div></div></section>
+      <div class="row" style="margin-top:8px"><label class="btn primary sm" style="cursor:pointer">사진 고르기<input type="file" id="avfile" accept="image/*" hidden></label>${has?'<button class="btn ghost sm" data-avdel>기본 이미지로</button>':""}<span class="small" id="avmsg"></span></div><div class="row">${tourBtn.replace(' style="margin-top:12px"',"")}<button class="btn ghost sm" data-out>로그아웃</button></div><div class="row" style="margin-top:6px"><span class="small">화면 움직임</span><div class="seg sw mo"><button type="button" data-mo="on" aria-pressed="${!reduceMo()}">켜기</button><button type="button" data-mo="off" aria-pressed="${reduceMo()}">끄기</button></div></div></div></div></section>
   ${!isTeacher&&!isTA()&&!isGrad()&&myMember&&myMember.status==="approved"?goalForm():""}
   ${ST()?`<section><div class="sectitle">답변에 이렇게 보여요</div><div class="panel">${byline(isTeacher?{teacher:true,authorId:me.uid}:{ta:true,authorId:"",authorName:name,aff:[myMember.school,myMember.dept].filter(Boolean).join(" ")})}</div></section>`:""}</main>`;
 }
@@ -1163,7 +1226,7 @@ function inkTo(box,el,from){
   k.style.transition=!go?"none":l>=p[0]?`right ${f},left ${b}`:`left ${f},right ${b}`;
   k._w=box.clientWidth;put(l,w)}
 const inkPos={},inkBoxes=()=>[...document.querySelectorAll("#app .stabs,#app .seg.sw")];
-function inkAll(){inkBoxes().forEach(b=>{const el=b.querySelector("[aria-pressed=true]"),key=b.classList.contains("sw")?"sw":"st:"+page;inkTo(b,el,inkPos[key]);if(el)inkPos[key]=[el.offsetLeft,el.offsetWidth]})}
+function inkAll(){inkBoxes().forEach(b=>{const el=b.querySelector("[aria-pressed=true]"),key=b.classList.contains("mo")?"mo":b.classList.contains("sw")?"sw":"st:"+page;inkTo(b,el,inkPos[key]);if(el)inkPos[key]=[el.offsetLeft,el.offsetWidth]})}
 const inkFix=()=>{const t=$("#tabs");if(t)inkTo(t,t.querySelector("[aria-current]"));inkAll()};
 addEventListener("resize",inkFix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(inkFix);
 function tabs(){
@@ -1191,9 +1254,17 @@ function themeNow(){
   if(page==="students"){const k=sf.k!=="all"&&klasses[sf.k];if(k&&k.subj>=0)return String(k.subj);return sf.cls==="g1"?"0":sf.cls==="g3"?"2":""}
   return "";
 }
-function render(){const fs=flipStart(),was=flipPage;render0();flipEnd(fs);inkAll();if(was&&was!==flipPage)pageIn();afterRender()}
-/* 화면을 옮길 때 내용이 부드럽게 떠오름 */
-function pageIn(){if(reduceMo())return;const o={duration:420,easing:"cubic-bezier(.22,.8,.24,1)",fill:"backwards"};document.querySelectorAll("#app .intro>*").forEach((el,i)=>el.animate&&el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{...o,delay:i*35}));const m=document.querySelector("#app main");if(m&&m.animate)m.animate([{opacity:0},{opacity:1}],{...o,delay:60})}
+function render(){const fs=flipStart(),was=flipPage;render0();dropHid();flipEnd(fs);inkAll();pmTurn();if(was&&was!==flipPage)pageIn(was.split("|")[0]);afterRender()}
+/* 9 넘김 방향: 오른쪽 메뉴·안쪽 화면은 오른쪽에서, 돌아갈 때는 왼쪽에서 들어옴 / 4 카드 펼치기: 누른 카드가 그 자리에서 커짐 */
+const ORD={board:0,q:.5,notes:1,note:1.5,nwrite:1.6,students:2,stu:2.5,tests:3,mats:3.1,reps:3.2,t:3.5,admin:4,rec:4,profile:9,privacy:10};let cardFrom=null;
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-open],[data-back]");if(!o)return;const el=o.dataset.open?o:document.querySelector(".detail [data-ak]");if(el)cardFrom={k:el.dataset.ak,r:el.getBoundingClientRect(),t:performance.now()}},true);
+function pageIn(was){if(reduceMo())return;const d=(ORD[page]??0)>=(ORD[was]??0)?1:-1,o={duration:440,easing:EZ,fill:"backwards"},m=document.querySelector("#app main"),cf=cardFrom&&performance.now()-cardFrom.t<900?cardFrom:null;cardFrom=null;
+  const ask=document.querySelector("#app .listbar [data-ask]");if(ask&&innerWidth<=700)ask.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:560});
+  const slide=()=>{document.querySelectorAll("#app .intro>*").forEach((el,i)=>el.animate([{opacity:0,transform:`translateX(${d*36}px)`},{opacity:1,transform:"none"}],{...o,delay:i*30}));if(m)m.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:"none"}],{...o,delay:40})};
+  const el=cf&&[...document.querySelectorAll("#app [data-ak]")].find(x=>x.dataset.ak===cf.k);if(!el||!el.animate){if(m&&m.animate)slide();return}
+  requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),f=cf.r;if(r.bottom<0||r.top>innerHeight){slide();return}
+    const rest=page==="q"?[...m.children].filter(x=>x!==el):[document.querySelector("#app .intro"),...document.querySelectorAll("#app main .side,#app .qlist>*")].filter(x=>x&&x!==el);rest.forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:380,delay:page==="q"?140:60,fill:"backwards",easing:"ease-out"}));
+    el.animate([{transform:`translate(${f.left-r.left}px,${f.top-r.top}px)`,clipPath:`inset(0 ${Math.max(0,r.width-f.width)}px ${Math.max(0,r.height-f.height)}px 0 round 16px)`},{transform:"none",clipPath:"inset(0 0 0 0 round 16px)"}],{duration:520,easing:EZ})})}
 function render0(){
   tabs();const g=gate(),app=$("#app"),ae=document.activeElement;document.body.dataset.pg=inside()?page:"gate";document.body.dataset.th=themeNow();
   if(page==="privacy"){document.body.dataset.pg="privacy";app.innerHTML=privacyView();return}
@@ -1349,7 +1420,7 @@ function goalForm(){const g=goals[me.uid]||{},gr=(myMember&&myMember.grade|0),de
     <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:0 0 140px">기준<select id="g_type"><option value="naesin"${def==="naesin"?" selected":""}>내신 (1~5등급)</option><option value="suneung"${def==="suneung"?" selected":""}>수능 (1~9등급)</option></select></label>
       <label class="f" style="flex:0 0 120px">목표 등급<select id="g_grade"><option value="0">선택 안 함</option>${[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}"${(g.grade|0)===n?" selected":""}>${n}등급</option>`).join("")}</select></label>
       <label class="f" style="flex:1;min-width:200px">한 줄 다짐 (선택)<input type="text" id="g_note" maxlength="200" value="${esc(g.note||"")}" placeholder="예: 겨울방학 동안 한국사 개념 완성!"></label></div>
-    <div class="row"><button class="btn primary sm">저장</button>${goals[me.uid]?'<button type="button" class="btn ghost sm" data-gdel>목표 지우기</button>':""}<span class="small" id="gmsg">${Date.now()-gSaved<4000?"저장했어요. ":""}목표는 나와 선생님만 볼 수 있어요.</span></div></form></section>`}
+    <div class="row"><button class="btn primary sm">저장</button>${goals[me.uid]?'<button type="button" class="btn ghost sm" data-goaldel>목표 지우기</button>':""}<span class="small" id="gmsg">${Date.now()-gSaved<4000?"저장했어요. ":""}목표는 나와 선생님만 볼 수 있어요.</span></div></form></section>`}
 
 /* ----- 선생님: 테스트 목록 ----- */
 function tSwitch(cur){return `<div class="seg sw" style="margin-bottom:26px"><button data-tgo="tests" aria-pressed="${cur==="tests"}">테스트</button><button data-tgo="mats" aria-pressed="${cur==="mats"}">자료 배부</button><button data-tgo="reps" aria-pressed="${cur==="reps"}">오류 제보${reps.filter(r=>r.status==="new").length?` <span class="tag wait">${reps.filter(r=>r.status==="new").length}</span>`:""}</button></div>`}
@@ -1663,8 +1734,8 @@ document.addEventListener("click",async e=>{
   else if(d.rf!==undefined){repF=d.rf;render()}
   else if(d.rst!==undefined&&isTeacher){const [id,st]=d.rst.split("|");try{await updateDoc(doc(db,"reports",id),{status:st,at2:serverTimestamp()})}catch(e){}}
   else if(d.rrep!==undefined&&isTeacher){const v=($("#rr_"+d.rrep)||{}).value||"";try{await updateDoc(doc(db,"reports",d.rrep),{reply:v.trim()?v.trim().slice(0,200):deleteField(),at2:serverTimestamp()})}catch(e){}}
-  else if(d.rdel!==undefined&&isTeacher){if(b.dataset.armed){try{await deleteDoc(doc(db,"reports",d.rdel))}catch(e){}}else{b.dataset.armed="1";b.textContent="한 번 더 누르면 삭제";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="삭제"}},3000)}}
-  else if(d.gdel!==undefined){try{await deleteDoc(doc(db,"goals",me.uid))}catch(e){}}
+  else if(d.rdel!==undefined&&isTeacher){const id=d.rdel;softDel("r"+id,()=>deleteDoc(doc(db,"reports",id)))}
+  else if(d.goaldel!==undefined){try{await deleteDoc(doc(db,"goals",me.uid))}catch(e){}}
   else if(d.tour!==undefined){location.hash="board";setTimeout(startTour,500)}
   else if(d.noauto!==undefined&&isTeacher){
     const P=tPeople(null).filter(x=>(x.m.grade|0)!==5),keep=new Set(),need=[];
@@ -1718,14 +1789,15 @@ function watchProg(){
   if(progUnsub){progUnsub();progUnsub=null}prog=[];progReady=false;
   if(page==="stu"&&openSid&&isTeacher)progUnsub=onSnapshot(query(collection(db,"students",openSid,"progress"),orderBy("date","desc"),limit(300)),s=>{prog=s.docs.map(d=>({id:d.id,...d.data()}));progReady=true;syncMine(openSid,prog);render()},()=>{});
 }
+let boardY=0;
 function route(){
   const h=location.hash.slice(1),m=/^q-([A-Za-z0-9]{1,40})$/.exec(h),ms2=/^s-([A-Za-z0-9]{1,128})$/.exec(h);
   const mt=/^t-([A-Za-z0-9]{1,40})$/.exec(h),mn=/^n-([A-Za-z0-9]{1,40})$/.exec(h),me2=/^ne-([A-Za-z0-9]{1,40})$/.exec(h);
   const np=m?"q":mt?"t":ms2?"stu":mn?"note":(me2||h==="nw")?"nwrite":(["board","mine","rec","profile","privacy","admin","students","notes","tests","mats","reps"].includes(h)?h:"board"),nid=m?m[1]:null,sid=ms2?ms2[1]:null,on=mn?mn[1]:null,ne=me2?me2[1]:null;
   const tid=mt?mt[1]:null;if(np===page&&nid===openId&&sid===openSid&&on===openN&&ne===nEdit&&tid===openT){render();return}
   if(np==="nwrite"){const x=ne&&posts.find(y=>y.id===ne);nCat=x?x.cat|0:0}
-  page=np;openId=nid;openSid=sid;openN=on;nEdit=ne;openT=tid;armed=null;if(form.target==="a")form.files=[];
-  watchAnswers();watchProg();render();window.scrollTo(0,0);
+  flushDel();const oldP=page;if(page==="board"&&np==="q")boardY=scrollY;page=np;openId=nid;openSid=sid;openN=on;nEdit=ne;openT=tid;armed=null;if(form.target==="a")form.files=[];
+  watchAnswers();watchProg();render();window.scrollTo(0,np==="board"&&oldP==="q"?boardY:0);
 }
 window.addEventListener("hashchange",route);
 
@@ -2002,10 +2074,11 @@ document.addEventListener("click",async e=>{
     try{await setDoc(doc(db,"students",sid),{pay:{[ym]:v},at:serverTimestamp()},{merge:true});$("#perr").textContent="";document.activeElement&&document.activeElement.blur();render()}
     catch(err){t.disabled=false;errMsg(err,"#perr")}
   }
-  else if(d.gdel){
-    const sid=openSid,gid=d.gdel;armed=null;if(!sid)return;
-    try{await deleteDoc(doc(db,"students",sid,"progress",gid));const rest=prog.filter(x=>x.id!==gid);
-      await setDoc(doc(db,"students",sid),{last:rest[0]?{date:rest[0].date,subj:rest[0].subj|0,range:rest[0].range}:deleteField(),at:serverTimestamp()},{merge:true})}catch(err){render()}
+  else if(d.nsoft){const id=d.nsoft;softDel("nd"+id,()=>deleteDoc(doc(db,"notices",id)))}
+  else if(d.gsoft){
+    const sid=openSid,gid=d.gsoft,was=prog;if(!sid)return;
+    softDel("g"+gid,async()=>{const rest=(openSid===sid?prog:was).filter(x=>x.id!==gid);await deleteDoc(doc(db,"students",sid,"progress",gid));
+      await setDoc(doc(db,"students",sid),{last:rest[0]?{date:rest[0].date,subj:rest[0].subj|0,range:rest[0].range}:deleteField(),at:serverTimestamp()},{merge:true})})
   }
   else if(d.arm!==undefined){armed=d.arm||null;render()}
   else if(d.newcode!==undefined)setCode(randCode());
@@ -2049,7 +2122,8 @@ document.addEventListener("click",async e=>{
   }
 });
 $("#logout").addEventListener("click",()=>signOut(auth));
-document.addEventListener("click",e=>{if(e.target.closest("[data-out]"))signOut(auth)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-out]"))signOut(auth);const o=e.target.closest("[data-mo]");if(o&&o.tagName==="BUTTON"){moPref=o.dataset.mo;try{localStorage.setItem("mo",moPref)}catch(_){}document.documentElement.dataset.mo=moPref;render()}});
+if(moPref)document.documentElement.dataset.mo=moPref;
 if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window.self){navigator.serviceWorker.register("sw.js").catch(()=>{});
   navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.hash)location.hash=e.data.hash})}
 /* ---------- 보안: 선생님 계정은 2시간 동안 아무 조작이 없으면 자동 로그아웃 ---------- */
