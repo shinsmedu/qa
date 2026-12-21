@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-t7MVmDOQdd3HYSZQI+F8DKMYNvY88TX7GyPD2PGb8Tw=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U28ewNPQ060MeMdWSntHpwBiifPkPoPLQvS3gnrWoq0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -432,6 +432,13 @@ body[data-th="2"] .intro::before{width:600px!important;height:440px!important;bo
 .slist button b{font-weight:500}.slist button span{color:#999;font-size:12.5px;white-space:nowrap}
 .snone{padding:12px;color:#999;font-size:13px;letter-spacing:0}
 .hint{font-size:12px;color:#999;letter-spacing:0}
+.driver-popover.qa-tour{font-family:inherit;border-radius:16px;padding:18px 18px 14px;max-width:320px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.driver-popover.qa-tour .driver-popover-title{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.driver-popover.qa-tour .driver-popover-description{font-size:14px;line-height:1.6;color:#444;margin-top:6px}
+.driver-popover.qa-tour .driver-popover-footer button.driver-popover-prev-btn,.driver-popover.qa-tour .driver-popover-footer button{color:#111;font-family:inherit;border-radius:999px;padding:6px 12px;font-size:13px;text-shadow:none;border:1px solid #ddd;background:#fff}
+.driver-popover.qa-tour .driver-popover-footer button.driver-popover-next-btn{background:#111;color:#fff;border-color:#111}
+.driver-popover.qa-tour .driver-popover-progress-text{font-size:12px;color:#999}
+.uplot .u-legend{font-size:12px}.uplot .u-legend .u-marker{border-radius:50%}
 </style>
 </head>
 <body>
@@ -584,11 +591,53 @@ function gateView(g){
   </form></main>`;
 }
 
+
+/* ---------- 오픈소스 도구 (vendor.js · 필요할 때만 불러옴) ----------
+   canvas-confetti(ISC) · driver.js(MIT) · Fuse.js(Apache-2.0) · uPlot(MIT) — 라이선스 전문은 vendor.js 머리말 */
+let _V=null,VL=null;const V=()=>_V||(_V=import("./vendor.js?v=1").then(m=>(VL=m)).catch(e=>{_V=null;throw e}));
+const reduceMo=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const CF=["#2f7f73","#6a55c2","#c0384c","#7fd8ea","#ffd166"];
+async function celebrate(){if(reduceMo())return;try{const {confetti}=await V();const o={colors:CF,zIndex:9999,disableForReducedMotion:true};
+  confetti({...o,particleCount:110,spread:75,startVelocity:42,origin:{y:.62}});setTimeout(()=>{confetti({...o,particleCount:55,angle:60,spread:58,origin:{x:0,y:.72}});confetti({...o,particleCount:55,angle:120,spread:58,origin:{x:1,y:.72}})},230)}catch(e){}}
+/* 목록 부드럽게 움직이기 (AutoAnimate와 같은 FLIP 방식): 같은 화면에서 다시 그릴 때 data-ak 항목의 위치 변화·새 항목을 애니메이션 */
+let flipPage="";
+function flipStart(){if(reduceMo())return null;const m=new Map();document.querySelectorAll("#app [data-ak]").forEach(el=>m.set(el.dataset.ak,el.getBoundingClientRect()));return {pg:flipPage,m}}
+function flipEnd(fs){const pg=page+"|"+(openId||"")+"|"+(openT||"");const same=fs&&fs.pg===pg&&fs.m.size;flipPage=pg;if(!same)return;
+  document.querySelectorAll("#app [data-ak]").forEach(el=>{const o=fs.m.get(el.dataset.ak);if(!el.animate)return;
+    if(o){const r=el.getBoundingClientRect(),dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>2||Math.abs(dy)>2)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.7,.2,1)"})}
+    else el.animate([{opacity:0,transform:"translateY(8px) scale(.98)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"})})}
+function afterRender(){if(!inside())return;drawCharts();
+  if(page==="t"&&!isTeacher&&me){const t=tests.find(x=>x.id===openT),s=t&&tsubs.find(x=>x.tid===t.id);if(t&&t.released&&t.key&&s&&tScore(s.ans,t.key,t.pts)>=(t.pass|0)){const k="cf:"+me.uid+":"+t.id;try{if(!localStorage.getItem(k)){localStorage.setItem(k,"1");celebrate()}}catch(e){}}}
+  maybeTour()}
+/* 점수 추이 그래프 (uPlot) */
+const chartBox=(title,d)=>`<section><div class="sectitle">${title}</div><div class="panel" style="padding:14px 10px 6px"><div data-chart="${esc(JSON.stringify(d))}" style="min-height:250px"></div></div></section>`;
+async function drawCharts(){const els=[...document.querySelectorAll("[data-chart]:not([data-drawn])")];if(!els.length)return;let L;
+  try{L=await V()}catch(e){els.forEach(el=>{el.innerHTML='<p class="small">그래프를 불러오지 못했어요. 새로고침해 주세요.</p>'});return}
+  for(const el of els){if(!el.isConnected||el.dataset.drawn)continue;el.dataset.drawn="1";const d=JSON.parse(el.dataset.chart),xs=d.labels.map((_,i)=>i+1),ink=getComputedStyle(document.body).color||"#1c1c1c";
+    const o={width:Math.max(260,el.clientWidth-4),height:230,scales:{x:{time:false,range:[.6,xs.length+.4]},y:{range:[0,100]}},cursor:{drag:{x:false,y:false},points:{size:8}},legend:{live:true},
+      axes:[{stroke:ink,grid:{show:false},splits:()=>xs,values:(u,v)=>v.map(i=>d.labels[i-1]||""),font:"12px Pretendard,'Noto Sans KR',sans-serif"},{stroke:ink,grid:{stroke:"rgba(128,128,128,.15)"},values:(u,v)=>v.map(x=>x+"%"),size:46,font:"12px Pretendard,'Noto Sans KR',sans-serif"}],
+      series:[{label:"테스트",value:(u,i)=>i==null?"-":(d.full[i-1]||"")},...d.series.map(x=>({label:x.name,stroke:x.color,width:x.w||2.2,dash:x.dash,spanGaps:true,points:{show:!x.dash,size:7,fill:x.color},value:(u,v)=>v==null?"-":Math.round(v)+"%"}))]};
+    el.innerHTML="";new L.uPlot(o,[xs,...d.series.map(x=>x.data)],el)}}
+addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>{if(document.querySelector("[data-chart]")){document.querySelectorAll("[data-chart]").forEach(el=>delete el.dataset.drawn);drawCharts()}},250)});
+/* 처음 온 학생 사용법 안내 (driver.js) */
+function tourSteps(){const S=[],add=(sel,title,desc)=>{if(document.querySelector(sel))S.push({element:sel,popover:{title,description:desc}})};
+  if(isGrad()){add('#tabs a[href="#board"]',"선생님께 1:1","수업을 마친 뒤에도 공부·진로 고민을 선생님께 1:1로 물어볼 수 있어요. 내 글은 나와 선생님만 봐요.");add(".newsbox","좋은 소식 전하기","합격 소식이나 학업 소식을 선생님께 가장 먼저 알려 주세요!");add("[data-ask]","질문 쓰기","여기를 눌러 새 글을 써요. 사진도 함께 올릴 수 있어요.")}
+  else{add('#tabs a[href="#board"]',"내 질문","내가 올린 질문과 선생님 답변을 여기서 모아 봐요. 새 답변이 오면 숫자로 알려 줘요.");add("[data-ask]","질문하기","모르는 문제는 사진을 찍어 바로 질문하세요. 문제 번호와 막힌 부분을 적으면 답이 더 빨라요.");add("#q","질문 검색","지난 질문을 검색해요. 띄어쓰기나 오타가 조금 달라도 찾아 줘요.");add('#tabs a[href="#tests"]',"테스트 · 자료","주간 테스트 답을 폰으로 내고, 결과 리포트와 점수 추이 그래프를 봐요. OMR에 쓸 내 학생 번호도 여기 있어요.");add('#tabs a[href="#rec"]',"내 기록","지금까지의 수업 진도 기록을 확인해요.")}
+  add("#whotop","내 프로필","프로필 사진을 바꾸거나, 이 안내를 다시 볼 수 있어요.");return S}
+async function startTour(){try{const {driver}=await V();const st=tourSteps();if(!st.length)return;
+  driver({steps:st,showProgress:true,progressText:"{{current}} / {{total}}",nextBtnText:"다음 →",prevBtnText:"← 이전",doneBtnText:"시작하기",popoverClass:"qa-tour",overlayOpacity:.55,stagePadding:6,stageRadius:12,animate:!reduceMo(),allowClose:true}).drive()}catch(e){}}
+function maybeTour(){if(isTeacher||isTA()||!me||page!=="board"||!myMember||myMember.status!=="approved")return;const k="tour1:"+me.uid;try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}setTimeout(startTour,700)}
+
 /* ---------- 게시판 ---------- */
 function filtered(base){
-  const k=f.q.trim().toLowerCase();
-  const r=base.filter(q=>(f.subj==="all"||String(q.subject)===f.subj)&&(f.st==="all"||stOf(q)[0]===f.st)&&(!k||((q.title||"")+" "+(q.body||"")).toLowerCase().includes(k)));
-  return [...r.filter(q=>q.pinned),...r.filter(q=>!q.pinned)];
+  const k=f.q.trim().toLowerCase(),ns=x=>x.replace(/\s+/g,"");
+  const r0=base.filter(q=>(f.subj==="all"||String(q.subject)===f.subj)&&(f.st==="all"||stOf(q)[0]===f.st));
+  if(!k)return [...r0.filter(q=>q.pinned),...r0.filter(q=>!q.pinned)];
+  // 띄어쓰기 무시 + 그대로 들어 있는 글 먼저, 그다음 오타를 허용한 비슷한 글(Fuse.js)
+  const txt=q=>((q.title||"")+" "+(q.body||"")).toLowerCase(),hit=r0.filter(q=>txt(q).includes(k)||ns(txt(q)).includes(ns(k)));
+  let fz=[];if(k.length>=2){if(VL){const rest=r0.filter(q=>!hit.includes(q)).map(q=>({q,t:ns((q.title||"").toLowerCase()),b:ns((q.body||"").toLowerCase()).slice(0,800)}));
+    fz=new VL.Fuse(rest,{keys:[{name:"t",weight:2},{name:"b",weight:1}],threshold:.34,ignoreLocation:true,minMatchCharLength:2}).search(ns(k)).slice(0,30).map(x=>x.item.q)}else V().then(()=>{if(f.q.trim().toLowerCase()===k)render()}).catch(()=>{})}
+  return [...hit.filter(q=>q.pinned),...hit.filter(q=>!q.pinned),...fz];
 }
 function boardView(mode){
   const base=mode==="mine"?qs.filter(q=>q.authorId===me.uid):qs,wk=Date.now()-7*864e5;
@@ -604,7 +653,7 @@ function boardView(mode){
   else if(!base.length&&isGrad())body=`<div class="empty"><h2>아직 나눈 이야기가 없어요</h2><p>공부, 대학 생활, 진로 고민까지 무엇이든 편하게 물어보세요. 이 대화는 선생님과 나만 볼 수 있어요.</p></div>`;
   else if(!base.length)body=`<div class="empty"><h2>${mode==="mine"?"아직 올린 질문이 없어요":"아직 질문이 없어요"}</h2><p>${ST()?"학생들이 질문을 올리면 여기에 쌓여요.":"모르는 건 그날 바로 물어보세요. 사소한 질문도 환영이에요. 내 질문은 선생님과 조교만 볼 수 있어요."}</p></div>`;
   else if(!list.length)body=`<div class="empty"><h2>조건에 맞는 질문이 없어요</h2><p>과목이나 상태, 검색어를 바꿔 보세요.</p></div>`;
-  else body=`<div class="qlist">${list.map(q=>{const[sc,sl]=stOf(q);return `<button class="qcard sc${q.subject|0}${q.pinned?" pinned":""}" data-open="${esc(q.id)}">
+  else body=`<div class="qlist">${list.map(q=>{const[sc,sl]=stOf(q);return `<button data-ak="q${esc(q.id)}" class="qcard sc${q.subject|0}${q.pinned?" pinned":""}" data-open="${esc(q.id)}">
     <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span>${(q.subject|0)===3?"":`<span class="tag">${esc(KIND[q.kind|0])}</span>`}<span class="tag ${sc}">${sl}</span>${isNewQ(q)?`<span class="tag new">${newLabel(q)}</span>`:""}${isTeacher&&drafts[q.id]&&!drafts[q.id].done&&sc==="wait"?'<span class="tag ai">Claude 초안 있음</span>':""}${ST()&&sc==="wait"?(()=>{const wd=Math.floor((Date.now()-ms(q.createdAt))/864e5);return wd>=1?`<span class="tag late${wd>=3?" hot":""}">${wd}일째 대기</span>`:""})():""}<span class="sp"></span><time>${ago(q.createdAt)}</time></div>
     <div class="sheet"><h3>${esc(q.title)}</h3><p class="pv">${esc(q.body)}</p></div>
     <div class="qact"><span>${esc(nameOf(q))}</span><span class="sp"></span><span>답변 ${q.answerCount|0}</span>${(q.imageIds||[]).length?`<span>사진 ${q.imageIds.length}</span>`:""}</div></button>`}).join("")}</div>`;
@@ -623,7 +672,7 @@ function detailView(q){
   const[sc,sl]=stOf(q),mine=q.authorId===me.uid;
   const del=key=>armed===key?`<button class="btn danger sm" data-del="${key}">정말 삭제할까요?</button>`:`<button class="btn ghost sm" data-arm="${key}">삭제</button>`;
   return `<main class="gut detail" style="max-width:980px"><button class="btn" data-back style="margin-bottom:22px">← 목록으로</button>
-  <article class="qcard sc${q.subject|0}${q.pinned?" pinned":""}">
+  <article data-ak="q${esc(q.id)}" class="qcard sc${q.subject|0}${q.pinned?" pinned":""}">
     <div class="qmeta">${q.pinned?'<span class="tag pin">고정</span>':""}<span class="tag subj s${q.subject|0}">${esc(SUBJ[q.subject|0])}</span>${(q.subject|0)===3?"":`<span class="tag">${esc(KIND[q.kind|0])}</span>`}<span class="tag ${sc}">${sl}</span><span class="sp"></span><span class="who byline">${q.anon&&!isTeacher?"":av(q.authorId,q.authorName,24,false)}${esc(nameOf(q))}</span><time>${ago(q.createdAt)}</time></div>
     <div class="sheet"><h2>${esc(q.title)}</h2><p class="body">${esc(q.body)}</p>${imgs(q.imageIds)}</div>
     ${isTeacher||mine?`<div class="qact"><button class="btn sm" data-solve>${q.solved?"해결 표시 취소":"해결됐어요"}</button>${isTeacher?`<button class="btn sm" data-pin>${q.pinned?"고정 해제":"맨 위에 고정"}</button>`:""}<span class="sp"></span>${del("q")}</div>`:""}
@@ -933,10 +982,11 @@ function shrinkAvatar(file){return new Promise((res,rej)=>{const im=new Image(),
 function profileView(){
   const name=isTeacher?TEACHER_NAME:(myMember&&myMember.name)||"",has=!!(profs[me.uid]&&profs[me.uid].img);
   const sub=isTeacher?ORG:isTA()?[ORG+" · 조교",myMember.school,myMember.dept].filter(Boolean).join(" · "):myMember?[myMember.school,GRADE[myMember.grade|0]].filter(Boolean).join(" · "):"";
+  const tourBtn=!isTeacher&&!isTA()?`<button class="btn ghost sm" data-tour style="margin-top:12px">사이트 사용법 다시 보기</button>`:"";
   return intro("Profile","프로필","프로필 사진을 정할 수 있어요. 사진은 항상 동그랗게 보여요."+(isTeacher?" 선생님 사진은 답변 옆에 학생들에게 보여요.":isTA()?" 조교 사진은 답변 옆에 학생들에게 보여요.":" 내 사진은 나와 선생님·조교만 볼 수 있어요."),"")+
   `<main class="gut stack" style="gap:36px"><section class="panel"><div class="profbox">${av(me.uid,name,120,ST())}
     <div class="info"><b>${esc(name)}</b><span class="small">${esc(sub)}</span>
-      <div class="row" style="margin-top:8px"><label class="btn primary sm" style="cursor:pointer">사진 고르기<input type="file" id="avfile" accept="image/*" hidden></label>${has?'<button class="btn ghost sm" data-avdel>기본 이미지로</button>':""}<span class="small" id="avmsg"></span></div></div></div></section>
+      <div class="row" style="margin-top:8px"><label class="btn primary sm" style="cursor:pointer">사진 고르기<input type="file" id="avfile" accept="image/*" hidden></label>${has?'<button class="btn ghost sm" data-avdel>기본 이미지로</button>':""}<span class="small" id="avmsg"></span></div>${tourBtn}</div></div></section>
   ${ST()?`<section><div class="sectitle">답변에 이렇게 보여요</div><div class="panel">${byline(isTeacher?{teacher:true,authorId:me.uid}:{ta:true,authorId:"",authorName:name,aff:[myMember.school,myMember.dept].filter(Boolean).join(" ")})}</div></section>`:""}</main>`;
 }
 /* ---------- 개인정보 처리방침 (로그인하지 않아도 볼 수 있음) ---------- */
@@ -1048,7 +1098,8 @@ function themeNow(){
   if(page==="students"){const k=sf.k!=="all"&&klasses[sf.k];if(k&&k.subj>=0)return String(k.subj);return sf.cls==="g1"?"0":sf.cls==="g3"?"2":""}
   return "";
 }
-function render(){
+function render(){const fs=flipStart();render0();flipEnd(fs);afterRender()}
+function render0(){
   tabs();const g=gate(),app=$("#app"),ae=document.activeElement;document.body.dataset.pg=inside()?page:"gate";document.body.dataset.th=themeNow();
   if(page==="privacy"){document.body.dataset.pg="privacy";app.innerHTML=privacyView();return}
   if(!inside()){if(!(ae&&ae.closest&&ae.closest("#rf")))app.innerHTML=gateView(g);return}
@@ -1150,10 +1201,12 @@ function testsView(){
     <div class="row"><button class="btn primary" type="submit">테스트 만들기</button><span class="small">만든 뒤 ‘폰 입력 열기’와 ‘OMR 채점’을 둘 다 쓸 수 있어요.</span></div>
   </form>`:"";
   const list=tests.length?`<div class="reqs">${tests.map(t=>{const S=tSubsOf(t.id),P=tPeople(t),key=tKeyOf(t),pass=t.pass|0,fail=key?P.filter(x=>{const s=S.find(y=>y.uid===x.id);return!s||tScore(s.ans,key,t.pts)<pass}).length:0;
-    return `<button class="req" style="text-align:left;cursor:pointer;width:100%" data-topen="${esc(t.id)}"><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span>${t.kname?`<span class="tag kl">${esc(t.kname)}</span>`:""}${t.released?`<span class="tag" style="color:#1b7a45;background:#e8f6ee">결과 공개</span>`:t.open?`<span class="tag" style="color:#b25d00;background:#fff3e0">폰 입력 중</span>`:`<span class="tag">입력 닫힘</span>`}<span class="sp"></span><time>${esc(dLabel(t.date))}</time></div>
+    return `<button class="req" data-ak="t${esc(t.id)}" style="text-align:left;cursor:pointer;width:100%" data-topen="${esc(t.id)}"><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span>${t.kname?`<span class="tag kl">${esc(t.kname)}</span>`:""}${t.released?`<span class="tag" style="color:#1b7a45;background:#e8f6ee">결과 공개</span>`:t.open?`<span class="tag" style="color:#b25d00;background:#fff3e0">폰 입력 중</span>`:`<span class="tag">입력 닫힘</span>`}<span class="sp"></span><time>${esc(dLabel(t.date))}</time></div>
       <div class="sheet"><b>${esc(t.title||"")}</b> <span class="small">· ${t.n|0}문항 · 총점 ${tTotal(t)} · 통과 ${pass}점</span><p class="small" style="margin:4px 0 0">제출 ${S.length}/${P.length}명${key?` · 클리닉 대상 ${fail}명`:""}</p></div></button>`}).join("")}</div>`:`<div class="empty"><h2>아직 만든 테스트가 없어요</h2><p>‘새 테스트’를 눌러 정답을 입력하면, 학생은 폰으로 답을 내고 선생님은 OMR 사진으로도 채점할 수 있어요.</p></div>`;
   return intro("Tests","테스트 · 자료","주간 테스트를 만들고, 폰 입력과 OMR 사진 채점으로 결과를 모아요. 통과 기준에 못 미치거나 내지 않은 학생은 클리닉 대상으로 자동 정리돼요.")+
-  `<main class="gut">${tSwitch("tests")}<div class="row" style="margin-bottom:18px"><button class="btn primary" data-tnew>새 테스트</button><button class="btn" data-omrprint="">빈 OMR 답안지 인쇄</button><button class="btn ghost" data-noauto>학생 번호 자동 배정</button><span class="small" id="noauto"></span></div><div class="row" style="margin:-8px 0 18px;gap:8px" data-keep><select id="omrsj" style="width:auto"><option>통합사회</option><option>한국사</option></select><input id="omrttl" maxlength="40" placeholder="빈 답안지 제목 (예: 2028학년도 리플렉스 모의고사 3회)" style="flex:1;min-width:220px"></div>${form}${form?'<div style="height:26px"></div>':""}${list}</main>`;
+  `<main class="gut">${tSwitch("tests")}<div class="row" style="margin-bottom:18px"><button class="btn primary" data-tnew>새 테스트</button><button class="btn" data-omrprint="">빈 OMR 답안지 인쇄</button><button class="btn ghost" data-noauto>학생 번호 자동 배정</button><span class="small" id="noauto"></span></div><div class="row" style="margin:-8px 0 18px;gap:8px" data-keep><select id="omrsj" style="width:auto"><option>통합사회</option><option>한국사</option></select><input id="omrttl" maxlength="40" placeholder="빈 답안지 제목 (예: 2028학년도 리플렉스 모의고사 3회)" style="flex:1;min-width:220px"></div>${form}${form?'<div style="height:26px"></div>':""}${(()=>{const D=tests.filter(t=>t.released&&tKeyOf(t)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(D.length<2)return "";
+    const pc=(v,t)=>tTotal(t)?Math.round(v/tTotal(t)*1000)/10:null,avgOf=t=>{const S=tSubsOf(t.id);return S.length?pc(S.reduce((a,s)=>a+tScore(s.ans,tKeyOf(t),t.pts),0)/S.length,t):null},passR=t=>{const S=tSubsOf(t.id);return S.length?Math.round(S.filter(s=>tScore(s.ans,tKeyOf(t),t.pts)>=(t.pass|0)).length/S.length*1000)/10:null};
+    return `<div style="margin-bottom:30px">${chartBox("결과 공개된 테스트 추이",{labels:D.map(t=>dotDate(t.date||"").slice(5)||"-"),full:D.map(t=>(t.kname?t.kname+" · ":"")+(t.title||"")),series:[{name:"평균 점수",color:"#2f7f73",data:D.map(avgOf)},{name:"통과율",color:"#6a55c2",data:D.map(passR)},{name:"통과선",color:"#999",w:1.4,dash:[5,4],data:D.map(t=>pc(t.pass|0,t))}]})}</div>`})()}${list}</main>`;
 }
 
 /* ----- 선생님: 테스트 상세 ----- */
@@ -1206,10 +1259,12 @@ function stuTestsView(){
   const T=tests.filter(tMine),live=T.filter(t=>t.open&&!t.released),done=T.filter(t=>t.released&&t.key);
   const mySub=t=>tsubs.find(s=>s.tid===t.id);
   const M=mats.filter(m=>{const kl=(myRec&&Array.isArray(myRec.klass))?myRec.klass:[];return!m.klass||kl.includes(m.kname)});
-  const card=(t,body)=>`<button class="req" style="text-align:left;cursor:pointer;width:100%" data-topen="${esc(t.id)}"><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span><span class="sp"></span><time>${esc(dLabel(t.date))}</time></div><div class="sheet"><b>${esc(t.title||"")}</b> <span class="small">· ${t.n|0}문항</span>${body}</div></button>`;
+  const card=(t,body)=>`<button class="req" data-ak="t${esc(t.id)}" style="text-align:left;cursor:pointer;width:100%" data-topen="${esc(t.id)}"><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span><span class="sp"></span><time>${esc(dLabel(t.date))}</time></div><div class="sheet"><b>${esc(t.title||"")}</b> <span class="small">· ${t.n|0}문항</span>${body}</div></button>`;
   return intro("Tests","테스트 · 자료","주간 테스트 답을 폰으로 내고, 선생님이 결과를 공개하면 내 점수와 문항별 정답률을 볼 수 있어요.")+
   `<main class="gut stack" style="gap:44px">${myRec&&myRec.no?`<section class="panel row" style="justify-content:space-between"><div><div class="small">내 학생 번호</div><b style="font-size:28px;letter-spacing:4px">${esc(myRec.no)}</b></div><p class="small" style="margin:0;max-width:340px">종이 OMR 답안지의 학생 번호 칸에 이 번호를 쓰고 칠해 주세요.</p></section>`:""}
   <section><div class="sectitle">지금 답을 낼 수 있는 테스트 ${live.length}</div>${live.length?`<div class="reqs">${live.map(t=>card(t,`<p class="small" style="margin:4px 0 0">${mySub(t)?"✓ 제출했어요 · 마감 전까지 고칠 수 있어요":"<b style='color:var(--mark)'>아직 안 냈어요</b> · 눌러서 답 입력"}</p>`)).join("")}</div>`:`<p class="small">지금 열려 있는 테스트가 없어요.</p>`}</section>
+  ${(()=>{const D=[...done].sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(D.length<2)return "";const pc=(v,t)=>tTotal(t)?Math.round(v/tTotal(t)*1000)/10:null;
+    return chartBox("내 점수 추이",{labels:D.map(t=>dotDate(t.date||"").slice(5)||"-"),full:D.map(t=>t.title||""),series:[{name:"내 점수",color:"#c0384c",data:D.map(t=>{const s=mySub(t);return s?pc(tScore(s.ans,t.key,t.pts),t):null})},{name:"반 평균",color:"#2f7f73",data:D.map(t=>t.stats&&t.stats.avg!=null?pc(+t.stats.avg,t):null)},{name:"통과선",color:"#999",w:1.4,dash:[5,4],data:D.map(t=>pc(t.pass|0,t))}]})})()}
   <section><div class="sectitle">결과 리포트 ${done.length}</div>${done.length?`<div class="reqs">${done.map(t=>{const s=mySub(t),v=s?tScore(s.ans,t.key,t.pts):null;return card(t,`<p class="small" style="margin:4px 0 0">${s?`내 점수 <b style="color:#111">${v}</b> / ${tTotal(t)} · ${v>=(t.pass|0)?"통과":"<b style='color:var(--mark)'>미통과 · 클리닉 대상</b>"}`:"제출 기록이 없어요"}</p>`)}).join("")}</div>`:`<p class="small">아직 공개된 결과가 없어요.</p>`}</section>
   <section><div class="sectitle">자료 배부 현황</div>${M.length?`<table class="mt"><thead><tr><th>날짜</th><th>종류</th><th>자료</th><th>받음</th></tr></thead><tbody>${M.map(m=>{const g=!!(m.got||{})[me.uid];return `<tr><td class="c">${esc(dLabel(m.date))}</td><td class="c">${TKIND[m.kind|0]}</td><td><b>${esc(m.title||"")}</b></td><td>${g?`<span class="tag" style="color:#1b7a45;background:#e8f6ee">받음 ✓</span>`:`<span class="tag" style="color:var(--mark);background:#fdecea">아직 못 받음</span>`}</td></tr>`}).join("")}</tbody></table><p class="small" style="margin:10px 0 0">못 받은 자료가 있으면 선생님께 말씀해 주세요.</p>`:`<p class="small">아직 배부된 자료가 없어요.</p>`}</section></main>`;
 }
@@ -1423,6 +1478,7 @@ document.addEventListener("click",async e=>{
         const stats={cnt:S.length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:0,max:sc.length?Math.max(...sc):0,rate:key.map((k,i)=>S.length?Math.round(S.filter(s=>(s.ans||[])[i]===k).length/S.length*100):0)};
         await updateDoc(doc(db,"tests",t.id),{released:true,open:false,key,stats})}}catch(_){}}
   else if(d.tdel&&isTeacher){armed=null;const id=d.tdel;try{for(const s of tSubsOf(id))await deleteDoc(doc(db,"tsubs",s.id)).catch(()=>{});await deleteDoc(doc(db,"testkeys",id)).catch(()=>{});await deleteDoc(doc(db,"tests",id));location.hash="tests"}catch(_){render()}}
+  else if(d.tour!==undefined){location.hash="board";setTimeout(startTour,500)}
   else if(d.noauto!==undefined&&isTeacher){
     const P=tPeople(null).filter(x=>(x.m.grade|0)!==5),keep=new Set(),need=[];
     for(const x of P){const v=x.s.no;if(v&&v.length===noLen(x.m.grade)&&!keep.has(v))keep.add(v);else need.push(x)}
@@ -1537,7 +1593,7 @@ $("#nf").addEventListener("submit",async e=>{
   e.preventDefault();if(!isGrad())return;const title=$("#ntt").value.trim(),msg=$("#nmsg").value.trim(),btn=$("#nsend");
   if(!title){$("#nerr").textContent="소식 내용을 적어 주세요.";return}
   btn.disabled=true;btn.textContent="보내는 중…";
-  try{await addDoc(collection(db,"news"),{uid:me.uid,name:myMember.name,kind:nkind,title,msg,consent:$("#ncons").checked,at:serverTimestamp()});close()}
+  try{await addDoc(collection(db,"news"),{uid:me.uid,name:myMember.name,kind:nkind,title,msg,consent:$("#ncons").checked,at:serverTimestamp()});close();celebrate()}
   catch(err){$("#nerr").textContent="보내지 못했어요. 잠시 후 다시 해 주세요."}
   finally{btn.disabled=false;btn.textContent="보내기"}
 });
