@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U28ewNPQ060MeMdWSntHpwBiifPkPoPLQvS3gnrWoq0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VKoA2R39OPa2mWPavzjkhUZpczqiHumcK5SITp4t5mY=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -438,6 +438,11 @@ body[data-th="2"] .intro::before{width:600px!important;height:440px!important;bo
 .driver-popover.qa-tour .driver-popover-footer button.driver-popover-prev-btn,.driver-popover.qa-tour .driver-popover-footer button{color:#111;font-family:inherit;border-radius:999px;padding:6px 12px;font-size:13px;text-shadow:none;border:1px solid #ddd;background:#fff}
 .driver-popover.qa-tour .driver-popover-footer button.driver-popover-next-btn{background:#111;color:#fff;border-color:#111}
 .driver-popover.qa-tour .driver-popover-progress-text{font-size:12px;color:#999}
+.ulogo{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:12px;background:var(--ink,#111);color:#fff;font-weight:700;overflow:hidden}
+.ulogo.img{background:#fff;border:1px solid rgba(0,0,0,.08)}.ulogo img{object-fit:contain;display:block}
+.ubox{position:relative;display:flex;align-items:center;gap:8px}.ubox input[type=text],.ubox #g_univ{flex:1}
+.ulist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--bg,#fff);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.16);overflow:hidden}
+.ulist:empty{display:none}.uitem{display:flex;gap:10px;align-items:center;width:100%;padding:8px 12px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}.uitem:hover,.uitem:focus{background:rgba(127,127,127,.12)}
 .uplot .u-legend{font-size:12px}.uplot .u-legend .u-marker{border-radius:50%}
 </style>
 </head>
@@ -835,6 +840,7 @@ function studentView(id){
       <div class="err" id="xerr"></div>
       <p class="small" style="margin:0">수료생은 정한 폴더(예: 2027학년도 수능 통사, 2026 한빛고)로 묶여 ‘수료생’ 탭에 남고 진도·납부 기록이 그대로 남아요. 삭제하면 이 학생의 관리 기록이 모두 지워지고${m.manual?"":" 게시판 승인도 취소돼요. 다시 들어오려면 새로 신청해야 해요"}.</p>
     </div></section>
+  ${goals[id]?`<section><div class="sectitle">목표</div>${goalCard(id,false)}</section>`:""}
   <section><div class="sectitle">진도 기록</div>
     <p class="small" style="margin:0 0 12px">${m.manual?"직접 추가한 학생이라 학생 화면에는 보이지 않아요.":"날짜·과목·진도 범위는 이 학생의 ‘내 기록’ 화면에도 보여요. 메모는 선생님만 볼 수 있어요."}</p>
     <form class="panel stack" id="pf" data-keep autocomplete="off">
@@ -987,6 +993,7 @@ function profileView(){
   `<main class="gut stack" style="gap:36px"><section class="panel"><div class="profbox">${av(me.uid,name,120,ST())}
     <div class="info"><b>${esc(name)}</b><span class="small">${esc(sub)}</span>
       <div class="row" style="margin-top:8px"><label class="btn primary sm" style="cursor:pointer">사진 고르기<input type="file" id="avfile" accept="image/*" hidden></label>${has?'<button class="btn ghost sm" data-avdel>기본 이미지로</button>':""}<span class="small" id="avmsg"></span></div>${tourBtn}</div></div></section>
+  ${!isTeacher&&!isTA()&&!isGrad()&&myMember&&myMember.status==="approved"?goalForm():""}
   ${ST()?`<section><div class="sectitle">답변에 이렇게 보여요</div><div class="panel">${byline(isTeacher?{teacher:true,authorId:me.uid}:{ta:true,authorId:"",authorName:name,aff:[myMember.school,myMember.dept].filter(Boolean).join(" ")})}</div></section>`:""}</main>`;
 }
 /* ---------- 개인정보 처리방침 (로그인하지 않아도 볼 수 있음) ---------- */
@@ -1086,7 +1093,7 @@ function tabs(){
   const items=[["board","질문 게시판"+ub]];
   items.push(["notes","Notes"]);
   if(isTeacher)items.push(["students","학생 관리"],["tests","테스트·자료"],["admin","승인 관리"+(n?`<span class="badge">${n}</span>`:"")]);else if(isGrad())items[0]=["board","선생님께 1:1"+ub];else if(!isTA()){items[0]=["board","내 질문"+ub];items.push(["tests","테스트·자료"],["rec","내 기록"])}
-  t.innerHTML=items.map(([k,l])=>`<a href="#${k}" ${page===k||(k==="students"&&page==="stu")||(k==="tests"&&(page==="t"||page==="mats"))||(k==="notes"&&(page==="note"||page==="nwrite"))?'aria-current="page"':""}>${l}</a>`).join("");
+  t.innerHTML=items.map(([k,l])=>`<a href="#${k}" ${page===k||(k==="students"&&page==="stu")||(k==="tests"&&(page==="t"||page==="mats"||page==="reps"))||(k==="notes"&&(page==="note"||page==="nwrite"))?'aria-current="page"':""}>${l}</a>`).join("");
 }
 function themeNow(){
   if(!inside())return "";
@@ -1111,6 +1118,7 @@ function render0(){
   else if(page==="rec"&&!ST()&&!isGrad())app.innerHTML=recView();
   else if(page==="tests"&&(isTeacher||(!isTA()&&!isGrad())))app.innerHTML=isTeacher?testsView():stuTestsView();
   else if(page==="mats"&&isTeacher)app.innerHTML=matsView();
+  else if(page==="reps"&&isTeacher)app.innerHTML=repsView();
   else if(page==="t"&&(isTeacher||(!isTA()&&!isGrad())))app.innerHTML=isTeacher?testView(openT):stuTestView(openT);
   else if(page==="profile")app.innerHTML=profileView();
   else if(page==="notes")app.innerHTML=notesView();
@@ -1171,8 +1179,9 @@ const genNo=(len,used)=>{for(let i=0;i<2000;i++){const v=String(10**(len-1)+Math
 async function giveNo(id,len,used){const no=genNo(len,used);if(!no)return "";used.add(no);await setDoc(doc(db,"students",id),{no,at:serverTimestamp()},{merge:true});if(members[id])await setDoc(doc(db,"mine",id),{no,at:serverTimestamp()},{merge:true}).catch(()=>{});return no}
 const shortGrade=g=>({1:"고1",2:"고2",3:"고3",4:"N수"})[g|0]||"";
 const dLabel=d=>{if(!d)return"";const p=String(d).split("-");return p.length===3?(+p[1])+"/"+(+p[2]):d};
+let reps=[],goals={},repF="new";
 function startTests(){
-  tUnsubs.forEach(u=>{try{u()}catch(_){}});tUnsubs=[];tests=[];tkeys={};tsubs=[];mats=[];
+  tUnsubs.forEach(u=>{try{u()}catch(_){}});tUnsubs=[];tests=[];tkeys={};tsubs=[];mats=[];reps=[];goals={};
   if(!(isTeacher||(!isTA()&&!isGrad())))return;
   const on=(q,f)=>tUnsubs.push(onSnapshot(q,s=>{f(s);render()},()=>{}));
   on(query(collection(db,"tests"),orderBy("createdAt","desc")),s=>{tests=s.docs.map(d=>({id:d.id,...d.data()}))});
@@ -1180,12 +1189,82 @@ function startTests(){
   if(isTeacher){
     on(collection(db,"testkeys"),s=>{tkeys={};s.docs.forEach(d=>tkeys[d.id]=d.data())});
     on(collection(db,"tsubs"),s=>{tsubs=s.docs.map(d=>({id:d.id,...d.data()}))});
-  }else on(query(collection(db,"tsubs"),where("uid","==",me.uid)),s=>{tsubs=s.docs.map(d=>({id:d.id,...d.data()}))});
+    on(collection(db,"reports"),s=>{reps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.at)-ms(a.at))});
+    on(collection(db,"goals"),s=>{goals={};s.docs.forEach(d=>goals[d.id]=d.data())});
+  }else{on(query(collection(db,"tsubs"),where("uid","==",me.uid)),s=>{tsubs=s.docs.map(d=>({id:d.id,...d.data()}))});
+    on(query(collection(db,"reports"),where("uid","==",me.uid)),s=>{reps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.at)-ms(a.at))});
+    tUnsubs.push(onSnapshot(doc(db,"goals",me.uid),d=>{goals={};if(d.exists())goals[me.uid]=d.data();render()},()=>{}))}
 }
-function stopTests(){tUnsubs.forEach(u=>{try{u()}catch(_){}});tUnsubs=[];tests=[];tkeys={};tsubs=[];mats=[]}
+function stopTests(){tUnsubs.forEach(u=>{try{u()}catch(_){}});tUnsubs=[];tests=[];tkeys={};tsubs=[];mats=[];reps=[];goals={}}
+
+
+/* ---------- 자료 오류 제보 · 목표 ---------- */
+const RTYPE=["오타","정답 오류","해설 오류","그림·자료","기타"],RST={new:["접수","wait"],chk:["확인 중","wait"],fixed:["수정 완료","done"],no:["오류 아님",""]};
+const repTag=r=>{const [l,c]=RST[r.status]||RST.new;return `<span class="tag ${c}">${l}</span>`};
+const repLine=r=>`<b>${esc(r.refTitle||"기타 자료")}</b>${r.q?` · ${esc(r.q)}번`:""} <span class="tag">${esc(r.type||"")}</span>`;
+function repOpen(kind,ref){
+  let ov=$("#repov");if(!ov){document.body.insertAdjacentHTML("beforeend",`<div class="ov" id="repov" role="dialog" aria-modal="true" aria-label="자료 오류 제보"><div class="modal stack" id="repbox" style="max-width:560px"></div></div>`);ov=$("#repov")}
+  const T=tests.filter(t=>tMine(t)),M=mats.filter(m=>!m.klass||tMine({klass:m.klass,kname:m.kname,subject:m.subject}));
+  const opt=(k,id,l)=>`<option value="${k}|${esc(id)}"${kind===k&&ref===id?" selected":""}>${esc(l)}</option>`;
+  $("#repbox").innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:22px">자료 오류 제보</h2><button class="btn ghost sm" data-repclose>닫기</button></div>
+  <p class="small" style="margin:0">워크북·테스트에서 오타나 정답 오류를 찾았다면 알려 주세요. 선생님이 확인하고 결과를 알려 드려요.</p>
+  <form id="rform" class="stack" style="gap:12px">
+    <label class="f">어느 자료인가요?<select id="rref">${T.length?`<optgroup label="테스트">${T.map(t=>opt("test",t.id,(t.title||"테스트")+(t.date?" ("+dotDate(t.date)+")":""))).join("")}</optgroup>`:""}${M.length?`<optgroup label="배부 자료">${M.map(m=>opt("mat",m.id,m.title||"자료")).join("")}</optgroup>`:""}<option value="etc|"${kind==="etc"?" selected":""}>그 밖의 자료 (아래에 적어 주세요)</option></select></label>
+    <div class="row" style="gap:10px;align-items:flex-end"><label class="f" style="flex:0 0 130px">문항 · 쪽<input type="text" id="rq" maxlength="20" placeholder="예: 7, p.23"></label>
+    <label class="f" style="flex:1">종류<select id="rtype">${RTYPE.map(x=>`<option>${x}</option>`).join("")}</select></label></div>
+    <label class="f">내용<textarea id="rmsg" rows="4" maxlength="1000" placeholder="어디가 어떻게 틀렸는지 적어 주세요. 예: 7번 ③ 선지의 '1919년'은 '1910년'이 맞는 것 같아요."></textarea></label>
+    <div class="row"><button class="btn primary">제보하기</button><span class="small" id="rerr"></span></div></form>`;
+  ov.classList.add("on");setTimeout(()=>{const t=$("#rmsg");if(t)t.focus()},50)}
+function repsView(){
+  const L=reps.filter(r=>repF==="all"||r.status==="new"||r.status==="chk");
+  const card=r=>`<div class="panel stack" data-ak="r${esc(r.id)}" style="gap:8px"><div class="row" style="justify-content:space-between;gap:8px"><div>${repLine(r)}</div>${repTag(r)}</div>
+    <div style="white-space:pre-wrap">${esc(r.msg||"")}</div>
+    <div class="small">${esc(r.name||"")} · ${esc(ago(r.at))}</div>
+    ${r.reply?`<div class="small" style="border-left:3px solid var(--line);padding-left:10px">선생님: ${esc(r.reply)}</div>`:""}
+    <div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(RST).filter(([k])=>k!=="new").map(([k,[l]])=>`<button class="btn sm${r.status===k?" primary":""}" data-rst="${esc(r.id)}|${k}">${l}</button>`).join("")}
+      <input type="text" id="rr_${esc(r.id)}" maxlength="200" placeholder="학생에게 남길 말 (선택)" value="${esc(r.reply||"")}" style="flex:1;min-width:180px"><button class="btn sm ghost" data-rrep="${esc(r.id)}">저장</button><button class="btn sm ghost" data-rdel="${esc(r.id)}">삭제</button></div></div>`;
+  return intro("Reports","자료 오류 제보","학생들이 보낸 오타·정답 오류 제보예요. 확인하고 상태를 바꾸면 학생 화면에 바로 보여요.","")+
+  `<main class="gut">${tSwitch("reps")}<div style="margin-bottom:18px"><div class="seg"><button data-rf="new" aria-pressed="${repF==="new"}">처리할 제보 ${reps.filter(r=>r.status==="new"||r.status==="chk").length}</button><button data-rf="all" aria-pressed="${repF==="all"}">전체 ${reps.length}</button></div></div>
+  ${L.length?`<div class="stack" style="gap:12px">${L.map(card).join("")}</div>`:`<div class="empty"><h2>${repF==="new"?"처리할 제보가 없어요":"아직 제보가 없어요"}</h2><p>학생이 테스트·자료 화면에서 오류를 제보하면 여기에 모여요.</p></div>`}</main>`}
+/* 목표 */
+const GT={naesin:["내신",5],suneung:["수능",9]};let gSaved=0;
+/* 대학 목록(univ.js, 필요할 때만) + 로고: 각 대학 공식 홈페이지 아이콘 */
+let _U=null,UL=null,LG=null;const loadU=()=>_U||(_U=import("./univ.js?v=2").then(m=>{LG=m.LOGO;UL=m.UNIV;return UL}).catch(e=>{_U=null;throw e}));
+const FV="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=";
+const logoImg=(dom,ch,sz)=>{const e=LG&&LG[dom];if(!e)return "";const src=e[0][0]==="@"?e[0].slice(1):FV+e[0],px=Math.round(Math.min(sz*.8,Math.max(e[1],16)*(e[1]<32?2:1)));
+  return `<img data-ulogo="${ch}" src="${esc(src)}" alt="" style="width:${px}px;height:${px}px" loading="lazy" referrerpolicy="no-referrer">`};
+const ulogo=(dom,name,sz)=>{const ch=esc(String(name||"?").trim().charAt(0)||"?"),ok=dom&&/^[a-z0-9.-]+$/.test(dom);
+  if(ok&&!LG){loadU().then(fillLogos).catch(()=>{})}
+  const im=ok?logoImg(dom,ch,sz):"";
+  return `<span class="ulogo${im?" img":""}"${ok&&!LG?` data-udom="${dom}" data-ucn="${ch}" data-usz="${sz}"`:""} style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.45)}px">${im||ch}</span>`};
+function fillLogos(){document.querySelectorAll("[data-udom]").forEach(el=>{const im=logoImg(el.dataset.udom,el.dataset.ucn,+el.dataset.usz);el.removeAttribute("data-udom");if(im){el.classList.add("img");el.innerHTML=im}})}
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ulogo!==undefined){const w=t.parentNode;w.classList.remove("img");w.textContent=t.dataset.ulogo}},true);
+const uNorm=x=>String(x||"").toLowerCase().replace(/\s+/g,"");
+function uSearch(q){if(!UL)return [];const k=uNorm(q);if(!k)return [];const A=[],B=[];for(const u of UL){const n=uNorm(u[0]),al=String(u[4]||"").toLowerCase().split(/\s+/).filter(Boolean);if(n.startsWith(k)||al.some(t=>t.startsWith(k)))A.push(u);else if(n.includes(k)||al.some(t=>t.includes(k)))B.push(u)}return [...A,...B].slice(0,8)}
+document.addEventListener("input",async e=>{if(e.target.id!=="g_univ")return;const v=e.target.value,box=$("#g_ulist"),hd=$("#g_udom");if(hd)hd.value="";const lg=$("#g_ulogo");if(lg)lg.innerHTML=ulogo("",v||"?",30);
+  if(!v.trim()){if(box)box.innerHTML="";return}try{await loadU()}catch(_){return}if(e.target.value!==v)return;const R=uSearch(v);
+  if(box)box.innerHTML=R.length?R.map(u=>`<button type="button" class="uitem" data-upick="${esc(u[0])}|${esc(u[3])}">${ulogo(u[3],u[0],26)}<span><b>${esc(u[0])}</b><span class="small"> ${esc(u[1])} · ${esc(u[2])}</span></span></button>`).join(""):`<div class="small" style="padding:10px 12px">목록에 없어요. 그대로 적어도 저장돼요.</div>`});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-upick]");if(b){const [n,d]=b.dataset.upick.split("|");$("#g_univ").value=n;$("#g_udom").value=d;$("#g_ulogo").innerHTML=ulogo(d,n,30);$("#g_ulist").innerHTML="";return}
+  if(!e.target.closest("#g_ubox")){const x=$("#g_ulist");if(x)x.innerHTML=""}});
+const goalTxt=g=>g?[[g.univ,g.major].filter(Boolean).join(" "),g.grade?`${(GT[g.gtype]||GT.naesin)[0]} ${g.grade}등급`:""].filter(Boolean).join(" · "):"";
+function myNow(uid){const D=tests.filter(t=>t.released&&tKeyOf(t)).sort((a,b)=>String(b.date).localeCompare(String(a.date))),S=[];
+  for(const t of D){const s=tsubs.find(x=>x.tid===t.id&&x.uid===uid);if(s&&tTotal(t))S.push({p:tScore(s.ans,tKeyOf(t),t.pts)/tTotal(t)*100,avg:t.stats&&t.stats.avg!=null?(+t.stats.avg)/tTotal(t)*100:null,ok:tScore(s.ans,tKeyOf(t),t.pts)>=(t.pass|0)});if(S.length>=3)break}
+  if(!S.length)return null;const a=S.filter(x=>x.avg!=null);return {n:S.length,me:Math.round(S.reduce((x,y)=>x+y.p,0)/S.length),avg:a.length?Math.round(a.reduce((x,y)=>x+y.avg,0)/a.length):null,pass:S.filter(x=>x.ok).length}}
+function goalCard(uid,mine){const g=goals[uid],nw=myNow(uid);
+  if(!g&&!mine)return "";
+  return `<section class="panel stack" style="gap:10px"><div class="row" style="justify-content:space-between"><div class="small">${mine?"내 목표":"목표"}</div>${mine?`<a class="btn ghost sm" href="#profile">${g?"목표 바꾸기":"목표 정하기"}</a>`:""}</div>
+  ${g?`<div class="row" style="gap:12px;align-items:center;flex-wrap:nowrap">${g.univ?ulogo(g.udom,g.univ,46):""}<b style="font-size:22px;letter-spacing:-.02em">${esc(goalTxt(g))}</b></div>${g.note?`<div class="small">“${esc(g.note)}”</div>`:""}`:`<b>아직 목표가 없어요</b><div class="small">목표 대학·학과와 목표 등급을 정해 두면 지금 위치와 함께 볼 수 있어요.</div>`}
+  ${nw?`<div class="row" style="gap:18px;flex-wrap:wrap;margin-top:4px"><div><div class="small">지금 위치 · 최근 ${nw.n}회 평균</div><b style="font-size:20px">${nw.me}점</b>${nw.avg!=null?` <span class="small">(반 평균 ${nw.avg}점)</span>`:""}</div><div><div class="small">통과</div><b style="font-size:20px">${nw.pass} / ${nw.n}</b></div></div>`:`<div class="small">결과가 공개된 테스트가 생기면 지금 위치가 여기에 보여요.</div>`}</section>`}
+function goalForm(){const g=goals[me.uid]||{},gr=(myMember&&myMember.grade|0),def=g.gtype||((gr===3||gr===4)?"suneung":"naesin");
+  return `<section><div class="sectitle">내 목표</div><form id="gform" class="panel stack" style="gap:12px" data-keep autocomplete="off">
+    <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:1;min-width:200px">목표 대학<div id="g_ubox" class="ubox"><span id="g_ulogo">${ulogo(g.udom,g.univ||"?",30)}</span><input type="text" id="g_univ" maxlength="40" autocomplete="off" value="${esc(g.univ||"")}" placeholder="학교 이름을 입력해 고르세요 (예: 연세, 카이스트)"><input type="hidden" id="g_udom" value="${esc(g.udom||"")}"><div id="g_ulist" class="ulist"></div></div></label><label class="f" style="flex:1;min-width:160px">학과<input type="text" id="g_major" maxlength="40" value="${esc(g.major||"")}" placeholder="예: 사회교육과"></label></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:0 0 140px">기준<select id="g_type"><option value="naesin"${def==="naesin"?" selected":""}>내신 (1~5등급)</option><option value="suneung"${def==="suneung"?" selected":""}>수능 (1~9등급)</option></select></label>
+      <label class="f" style="flex:0 0 120px">목표 등급<select id="g_grade"><option value="0">선택 안 함</option>${[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}"${(g.grade|0)===n?" selected":""}>${n}등급</option>`).join("")}</select></label>
+      <label class="f" style="flex:1;min-width:200px">한 줄 다짐 (선택)<input type="text" id="g_note" maxlength="200" value="${esc(g.note||"")}" placeholder="예: 겨울방학 동안 한국사 개념 완성!"></label></div>
+    <div class="row"><button class="btn primary sm">저장</button>${goals[me.uid]?'<button type="button" class="btn ghost sm" data-gdel>목표 지우기</button>':""}<span class="small" id="gmsg">${Date.now()-gSaved<4000?"저장했어요. ":""}목표는 나와 선생님만 볼 수 있어요.</span></div></form></section>`}
 
 /* ----- 선생님: 테스트 목록 ----- */
-function tSwitch(cur){return `<div class="seg" style="margin-bottom:26px"><button data-tgo="tests" aria-pressed="${cur==="tests"}">테스트</button><button data-tgo="mats" aria-pressed="${cur==="mats"}">자료 배부</button></div>`}
+function tSwitch(cur){return `<div class="seg" style="margin-bottom:26px"><button data-tgo="tests" aria-pressed="${cur==="tests"}">테스트</button><button data-tgo="mats" aria-pressed="${cur==="mats"}">자료 배부</button><button data-tgo="reps" aria-pressed="${cur==="reps"}">오류 제보${reps.filter(r=>r.status==="new").length?` <span class="tag wait">${reps.filter(r=>r.status==="new").length}</span>`:""}</button></div>`}
 function testsView(){
   const kl=kList();
   const form=tf?`<form class="panel stack" id="tform" data-keep>
@@ -1261,16 +1340,18 @@ function stuTestsView(){
   const M=mats.filter(m=>{const kl=(myRec&&Array.isArray(myRec.klass))?myRec.klass:[];return!m.klass||kl.includes(m.kname)});
   const card=(t,body)=>`<button class="req" data-ak="t${esc(t.id)}" style="text-align:left;cursor:pointer;width:100%" data-topen="${esc(t.id)}"><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span><span class="sp"></span><time>${esc(dLabel(t.date))}</time></div><div class="sheet"><b>${esc(t.title||"")}</b> <span class="small">· ${t.n|0}문항</span>${body}</div></button>`;
   return intro("Tests","테스트 · 자료","주간 테스트 답을 폰으로 내고, 선생님이 결과를 공개하면 내 점수와 문항별 정답률을 볼 수 있어요.")+
-  `<main class="gut stack" style="gap:44px">${myRec&&myRec.no?`<section class="panel row" style="justify-content:space-between"><div><div class="small">내 학생 번호</div><b style="font-size:28px;letter-spacing:4px">${esc(myRec.no)}</b></div><p class="small" style="margin:0;max-width:340px">종이 OMR 답안지의 학생 번호 칸에 이 번호를 쓰고 칠해 주세요.</p></section>`:""}
+  `<main class="gut stack" style="gap:44px">${goalCard(me.uid,true)}${myRec&&myRec.no?`<section class="panel row" style="justify-content:space-between"><div><div class="small">내 학생 번호</div><b style="font-size:28px;letter-spacing:4px">${esc(myRec.no)}</b></div><p class="small" style="margin:0;max-width:340px">종이 OMR 답안지의 학생 번호 칸에 이 번호를 쓰고 칠해 주세요.</p></section>`:""}
   <section><div class="sectitle">지금 답을 낼 수 있는 테스트 ${live.length}</div>${live.length?`<div class="reqs">${live.map(t=>card(t,`<p class="small" style="margin:4px 0 0">${mySub(t)?"✓ 제출했어요 · 마감 전까지 고칠 수 있어요":"<b style='color:var(--mark)'>아직 안 냈어요</b> · 눌러서 답 입력"}</p>`)).join("")}</div>`:`<p class="small">지금 열려 있는 테스트가 없어요.</p>`}</section>
   ${(()=>{const D=[...done].sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(D.length<2)return "";const pc=(v,t)=>tTotal(t)?Math.round(v/tTotal(t)*1000)/10:null;
     return chartBox("내 점수 추이",{labels:D.map(t=>dotDate(t.date||"").slice(5)||"-"),full:D.map(t=>t.title||""),series:[{name:"내 점수",color:"#c0384c",data:D.map(t=>{const s=mySub(t);return s?pc(tScore(s.ans,t.key,t.pts),t):null})},{name:"반 평균",color:"#2f7f73",data:D.map(t=>t.stats&&t.stats.avg!=null?pc(+t.stats.avg,t):null)},{name:"통과선",color:"#999",w:1.4,dash:[5,4],data:D.map(t=>pc(t.pass|0,t))}]})})()}
+  <section><div class="row" style="justify-content:space-between;align-items:baseline"><div class="sectitle">자료 오류 제보</div><button class="btn sm" data-rep="etc|">오류 제보하기</button></div>
+    ${reps.length?`<div class="stack" style="gap:8px">${reps.slice(0,8).map(r=>`<div class="panel" style="padding:12px 14px"><div class="row" style="justify-content:space-between;gap:8px"><div>${repLine(r)}</div>${repTag(r)}</div>${r.reply?`<div class="small" style="margin-top:6px">선생님: ${esc(r.reply)}</div>`:""}</div>`).join("")}</div>`:`<p class="small" style="margin:0">워크북·테스트에서 오타나 정답 오류를 발견하면 알려 주세요.</p>`}</section>
   <section><div class="sectitle">결과 리포트 ${done.length}</div>${done.length?`<div class="reqs">${done.map(t=>{const s=mySub(t),v=s?tScore(s.ans,t.key,t.pts):null;return card(t,`<p class="small" style="margin:4px 0 0">${s?`내 점수 <b style="color:#111">${v}</b> / ${tTotal(t)} · ${v>=(t.pass|0)?"통과":"<b style='color:var(--mark)'>미통과 · 클리닉 대상</b>"}`:"제출 기록이 없어요"}</p>`)}).join("")}</div>`:`<p class="small">아직 공개된 결과가 없어요.</p>`}</section>
   <section><div class="sectitle">자료 배부 현황</div>${M.length?`<table class="mt"><thead><tr><th>날짜</th><th>종류</th><th>자료</th><th>받음</th></tr></thead><tbody>${M.map(m=>{const g=!!(m.got||{})[me.uid];return `<tr><td class="c">${esc(dLabel(m.date))}</td><td class="c">${TKIND[m.kind|0]}</td><td><b>${esc(m.title||"")}</b></td><td>${g?`<span class="tag" style="color:#1b7a45;background:#e8f6ee">받음 ✓</span>`:`<span class="tag" style="color:var(--mark);background:#fdecea">아직 못 받음</span>`}</td></tr>`}).join("")}</tbody></table><p class="small" style="margin:10px 0 0">못 받은 자료가 있으면 선생님께 말씀해 주세요.</p>`:`<p class="small">아직 배부된 자료가 없어요.</p>`}</section></main>`;
 }
 function stuTestView(id){
   const t=tests.find(x=>x.id===id);if(!t||!tMine(t))return `<main class="gut"><button class="btn" data-tgo="tests">← 테스트 · 자료</button><div class="empty" style="margin-top:22px"><h2>${tests.length?"볼 수 없는 테스트예요":"불러오는 중…"}</h2></div></main>`;
-  const s=tsubs.find(x=>x.tid===t.id),n=t.n|0,head=`<main class="gut stack" style="gap:28px"><div><button class="btn" data-tgo="tests">← 테스트 · 자료</button></div><section><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span><span class="sp"></span><time>${esc(t.date||"")}</time></div><h2 style="font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin:10px 0 4px">${esc(t.title||"")}</h2><p class="small" style="margin:0">${n}문항 · 총점 ${tTotal(t)}점 · 통과 ${t.pass|0}점</p></section>`;
+  const s=tsubs.find(x=>x.tid===t.id),n=t.n|0,head=`<main class="gut stack" style="gap:28px"><div class="row" style="justify-content:space-between"><button class="btn" data-tgo="tests">← 테스트 · 자료</button><button class="btn ghost sm" data-rep="test|${esc(t.id)}">이 테스트 오류 제보</button></div><section><div class="qmeta"><span class="tag subj s${t.subject|0}">${esc(SUBJ[t.subject|0])}</span><span class="sp"></span><time>${esc(t.date||"")}</time></div><h2 style="font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin:10px 0 4px">${esc(t.title||"")}</h2><p class="small" style="margin:0">${n}문항 · 총점 ${tTotal(t)}점 · 통과 ${t.pass|0}점</p></section>`;
   if(t.released&&t.key){
     const key=t.key,pts=t.pts||[],st=t.stats||{},a=s?s.ans:[],v=s?tScore(a,key,pts):null,ok=v!==null&&v>=(t.pass|0);
     return head+`<section class="panel"><div class="stats" style="margin:0"><div><b>${v===null?"-":v}<small style="font-size:16px;color:#999">/${tTotal(t)}</small></b><span>내 점수</span></div><div><b>${st.avg??"-"}</b><span>반 평균</span></div><div><b>${st.max??"-"}</b><span>반 최고점</span></div><div><b style="color:${ok?"#1b7a45":"var(--mark)"}">${v===null?"미제출":ok?"통과":"미통과"}</b><span>결과</span></div></div>${v!==null&&!ok||v===null?`<p class="small" style="margin:16px 0 0">이번 테스트는 클리닉 대상이에요. 수업 뒤 클리닉에서 틀린 부분을 같이 다시 볼게요.</p>`:""}</section>
@@ -1445,6 +1526,17 @@ document.addEventListener("change",async e=>{
     omrModal()}
 });
 document.addEventListener("submit",async e=>{
+  if(e.target.id==="rform"){e.preventDefault();if(busy)return;const x=$("#rerr"),[kind,ref]=$("#rref").value.split("|"),msg=$("#rmsg").value.trim();
+    if(msg.length<2){x.textContent="어떤 오류인지 적어 주세요.";return}
+    const T=kind==="test"?tests.find(t=>t.id===ref):kind==="mat"?mats.find(m=>m.id===ref):null;
+    busy=true;try{await addDoc(collection(db,"reports"),{uid:me.uid,name:myMember.name,kind,ref:ref||"",refTitle:String(T?T.title||"":"").slice(0,80),q:$("#rq").value.trim().slice(0,20),type:$("#rtype").value,msg:msg.slice(0,1000),status:"new",at:serverTimestamp()});
+      $("#repbox").innerHTML=`<h2 style="margin:0;font-size:22px">제보 고마워요!</h2><p class="small">선생님이 확인하면 테스트·자료 화면에서 결과를 볼 수 있어요.</p><div><button class="btn primary" data-repclose>닫기</button></div>`}
+    catch(err){x.textContent="보내지 못했어요. 잠시 뒤 다시 해 주세요."}finally{busy=false}return}
+  if(e.target.id==="gform"){e.preventDefault();if(busy)return;const x=$("#gmsg"),gt=$("#g_type").value,gr=parseInt($("#g_grade").value,10)||0;
+    if(gt==="naesin"&&gr>5){x.textContent="내신은 1~5등급 중에서 골라 주세요.";return}
+    let udom=$("#g_udom").value.trim();const un=$("#g_univ").value.trim();if(!udom&&un){try{await loadU();const hit=UL.find(u=>uNorm(u[0])===uNorm(un));if(hit)udom=hit[3]}catch(_){}}
+    busy=true;gSaved=Date.now();try{await setDoc(doc(db,"goals",me.uid),{univ:un.slice(0,40),udom:/^[a-z0-9.-]{3,60}$/.test(udom)?udom:"",major:$("#g_major").value.trim().slice(0,40),gtype:gt,grade:gr,note:$("#g_note").value.trim().slice(0,200),at:serverTimestamp()});const y=$("#gmsg");if(y)y.textContent="저장했어요. 목표는 나와 선생님만 볼 수 있어요."}
+    catch(err){gSaved=0;const y=$("#gmsg");if(y)y.textContent="저장하지 못했어요."}finally{busy=false}return}
   if(e.target.id==="tform"){e.preventDefault();if(!isTeacher||busy)return;const x=$("#tferr");
     const title=(tf.title||"").trim(),n=parseInt(tf.n,10),key=String(tf.key||"").replace(/[^0-9]/g,"").split("").map(Number);
     let pts=String(tf.pts||"").trim()?String(tf.pts).trim().split(/[\s,]+/).map(Number):Array(n).fill(1);
@@ -1478,6 +1570,13 @@ document.addEventListener("click",async e=>{
         const stats={cnt:S.length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:0,max:sc.length?Math.max(...sc):0,rate:key.map((k,i)=>S.length?Math.round(S.filter(s=>(s.ans||[])[i]===k).length/S.length*100):0)};
         await updateDoc(doc(db,"tests",t.id),{released:true,open:false,key,stats})}}catch(_){}}
   else if(d.tdel&&isTeacher){armed=null;const id=d.tdel;try{for(const s of tSubsOf(id))await deleteDoc(doc(db,"tsubs",s.id)).catch(()=>{});await deleteDoc(doc(db,"testkeys",id)).catch(()=>{});await deleteDoc(doc(db,"tests",id));location.hash="tests"}catch(_){render()}}
+  else if(d.rep!==undefined){const [k,r]=d.rep.split("|");repOpen(k,r||"")}
+  else if(d.repclose!==undefined)$("#repov").classList.remove("on");
+  else if(d.rf!==undefined){repF=d.rf;render()}
+  else if(d.rst!==undefined&&isTeacher){const [id,st]=d.rst.split("|");try{await updateDoc(doc(db,"reports",id),{status:st,at2:serverTimestamp()})}catch(e){}}
+  else if(d.rrep!==undefined&&isTeacher){const v=($("#rr_"+d.rrep)||{}).value||"";try{await updateDoc(doc(db,"reports",d.rrep),{reply:v.trim()?v.trim().slice(0,200):deleteField(),at2:serverTimestamp()})}catch(e){}}
+  else if(d.rdel!==undefined&&isTeacher){if(b.dataset.armed){try{await deleteDoc(doc(db,"reports",d.rdel))}catch(e){}}else{b.dataset.armed="1";b.textContent="한 번 더 누르면 삭제";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="삭제"}},3000)}}
+  else if(d.gdel!==undefined){try{await deleteDoc(doc(db,"goals",me.uid))}catch(e){}}
   else if(d.tour!==undefined){location.hash="board";setTimeout(startTour,500)}
   else if(d.noauto!==undefined&&isTeacher){
     const P=tPeople(null).filter(x=>(x.m.grade|0)!==5),keep=new Set(),need=[];
@@ -1534,7 +1633,7 @@ function watchProg(){
 function route(){
   const h=location.hash.slice(1),m=/^q-([A-Za-z0-9]{1,40})$/.exec(h),ms2=/^s-([A-Za-z0-9]{1,128})$/.exec(h);
   const mt=/^t-([A-Za-z0-9]{1,40})$/.exec(h),mn=/^n-([A-Za-z0-9]{1,40})$/.exec(h),me2=/^ne-([A-Za-z0-9]{1,40})$/.exec(h);
-  const np=m?"q":mt?"t":ms2?"stu":mn?"note":(me2||h==="nw")?"nwrite":(["board","mine","rec","profile","privacy","admin","students","notes","tests","mats"].includes(h)?h:"board"),nid=m?m[1]:null,sid=ms2?ms2[1]:null,on=mn?mn[1]:null,ne=me2?me2[1]:null;
+  const np=m?"q":mt?"t":ms2?"stu":mn?"note":(me2||h==="nw")?"nwrite":(["board","mine","rec","profile","privacy","admin","students","notes","tests","mats","reps"].includes(h)?h:"board"),nid=m?m[1]:null,sid=ms2?ms2[1]:null,on=mn?mn[1]:null,ne=me2?me2[1]:null;
   const tid=mt?mt[1]:null;if(np===page&&nid===openId&&sid===openSid&&on===openN&&ne===nEdit&&tid===openT){render();return}
   if(np==="nwrite"){const x=ne&&posts.find(y=>y.id===ne);nCat=x?x.cat|0:0}
   page=np;openId=nid;openSid=sid;openN=on;nEdit=ne;openT=tid;armed=null;if(form.target==="a")form.files=[];
@@ -1586,7 +1685,7 @@ function openCompose(){
 }
 const saveDraft=()=>{try{localStorage.setItem("qa-draft",JSON.stringify({t:$("#ft").value,b:$("#fb").value,s:form.subj,k:form.kind}))}catch(e){}};
 $("#ft").addEventListener("input",saveDraft);$("#fb").addEventListener("input",saveDraft);
-const close=()=>{$("#compose").classList.remove("on");{const o=$("#omrov");if(o)o.classList.remove("on")}$("#newsov").classList.remove("on");$("#pgov").classList.remove("on");pgEdit=false;$("#lb").classList.remove("on");if(form.target==="q")form.files=[];document.body.dataset.th=themeNow()};
+const close=()=>{$("#compose").classList.remove("on");{const o=$("#omrov");if(o)o.classList.remove("on")}{const o=$("#repov");if(o)o.classList.remove("on")}$("#newsov").classList.remove("on");$("#pgov").classList.remove("on");pgEdit=false;$("#lb").classList.remove("on");if(form.target==="q")form.files=[];document.body.dataset.th=themeNow()};
 const randCode=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));return [...r].map(x=>a[x%a.length]).join("")};
 
 $("#nf").addEventListener("submit",async e=>{
