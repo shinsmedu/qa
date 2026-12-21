@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U/2WqI49Iw9zMIlx0ReEmexbxlDfu5zdhHZQ4O8LA9U=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2plaD1ujg5HFxNUPPVoYLZPx3hX8Q2H34LIXEwE42O4=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -1159,7 +1159,7 @@ function inkTo(box,el,from){
   const first=!k;if(first){k=document.createElement("i");k.className="ink";k.setAttribute("aria-hidden","true");box.append(k)}
   if(first&&from){k.style.transition="none";put(from[0],from[1]);k.getBoundingClientRect()}
   const p=k._p;if(p&&p[0]===l&&p[1]===w&&k._w===box.clientWidth)return;
-  const go=p&&(k._w===undefined||k._w===box.clientWidth),e="cubic-bezier(.4,0,.1,1)",f=`.75s ${e}`,b=`.95s ${e}`;
+  const go=p&&(k._w===undefined||k._w===box.clientWidth),e="cubic-bezier(.4,0,.1,1)",f=`.4s ${e}`,b=`.5s ${e}`;
   k.style.transition=!go?"none":l>=p[0]?`right ${f},left ${b}`:`left ${f},right ${b}`;
   k._w=box.clientWidth;put(l,w)}
 const inkPos={},inkBoxes=()=>[...document.querySelectorAll("#app .stabs,#app .seg.sw")];
