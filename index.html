@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yTXNnJQVII9YgjjHqs+9Q/+P3foVRjDJ4GSoJCbLu8o=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uV+XJpyDzGesn06T86CsnymRIoWs8GiiaqfDkDm9250=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.gstatic.com https://*.ac.kr https://*.edu https://kcu.ac https://jnue.kr https://*.jnue.kr; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://shinsmedu-qa.firebaseapp.com https://www.gstatic.com; frame-src https://shinsmedu-qa.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -545,6 +545,17 @@ input:not([type]){border:1px solid #e3e3e3;background:#fff;border-radius:12px;pa
 #undo button{border:0;background:#ffffff1f;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px}#undo button:hover{background:#ffffff33}
 @media(max-width:700px){#undo{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .stats b{font-variant-numeric:tabular-nums}
+/* 단원별 약점 분석 */
+.urow{border-bottom:1px solid var(--line)}.urow:last-of-type{border:0}
+.uhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,1fr) 150px;gap:16px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 0;cursor:pointer;color:inherit;font:inherit}
+.ubar{position:relative;height:8px;border-radius:4px;background:#ececea}.ubar i{display:block;height:100%;border-radius:4px}.ubar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#777;text-decoration:none}
+.uv{display:flex;gap:8px;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.udet{padding:2px 0 16px;display:grid;gap:7px;font-size:14px}.udet .lnk{font-size:14px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:6px}
+.ugrid button{border:1px solid #dedede;background:#fff;border-radius:10px;padding:7px 4px;min-height:48px;display:grid;justify-items:center;gap:1px;color:#777;font-size:11px;cursor:pointer}.ugrid button b{font-size:14px;color:#111}
+.ugrid button.on{background:#f1f1ee;border-color:#c9c9c5;color:#333}.ugrid button.cur{background:#111;border-color:#111;color:#fff}.ugrid button.cur b{color:#fff}.ugrid button:disabled{opacity:.5;cursor:default}
+.ucell{text-align:center!important}.ucell b{display:block;font-size:14px}.ucell span{font-size:11px;color:#767674}
+@media(max-width:700px){.uhead{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.uhead .un{grid-column:1/-1}.seg.sw{overflow-x:auto}.seg.sw button{flex:0 0 auto;white-space:nowrap}}
 html[data-mo=off] .btn:active,html[data-mo=off] .fold:active,html[data-mo=off] button.qcard:active{transform:none}
 html[data-mo=off] .ov>.modal,html[data-mo=off] .ov>img{transform:none;transition:none}
 </style>
@@ -971,6 +982,7 @@ function studentView(id){
       <p class="small" style="margin:0">수료생은 정한 폴더(예: 2027학년도 수능 통사, 2026 한빛고)로 묶여 ‘수료생’ 탭에 남고 진도·납부 기록이 그대로 남아요. 삭제하면 이 학생의 관리 기록이 모두 지워지고${m.manual?"":" 게시판 승인도 취소돼요. 다시 들어오려면 새로 신청해야 해요"}.</p>
     </div></section>
   ${goals[id]?`<section><div class="sectitle">목표</div>${goalCard(id,false)}</section>`:""}
+  ${uPanel(id,false)}
   <section><div class="sectitle">진도 기록</div>
     <p class="small" style="margin:0 0 12px">${m.manual?"직접 추가한 학생이라 학생 화면에는 보이지 않아요.":"날짜·과목·진도 범위는 이 학생의 ‘내 기록’ 화면에도 보여요. 메모는 선생님만 볼 수 있어요."}</p>
     <form class="panel stack" id="pf" data-keep autocomplete="off">
@@ -1237,7 +1249,7 @@ function tabs(){
   const items=[["board","질문 게시판"+ub]];
   items.push(["notes","Notes"]);
   if(isTeacher)items.push(["students","학생 관리"],["tests","테스트·자료"],["admin","승인 관리"+(n?`<span class="badge">${n}</span>`:"")]);else if(isGrad())items[0]=["board","선생님께 1:1"+ub];else if(!isTA()){items[0]=["board","내 질문"+ub];items.push(["tests","테스트·자료"],["rec","내 기록"])}
-  const on=k=>page===k||(k==="board"&&page==="q")||(k==="students"&&page==="stu")||(k==="tests"&&(page==="t"||page==="mats"||page==="reps"))||(k==="notes"&&(page==="note"||page==="nwrite"));
+  const on=k=>page===k||(k==="board"&&page==="q")||(k==="students"&&page==="stu")||(k==="tests"&&(page==="t"||page==="mats"||page==="units"||page==="reps"))||(k==="notes"&&(page==="note"||page==="nwrite"));
   const h=items.map(([k,l])=>`<a href="#${k}" data-tk="${k}">${l}</a>`).join("");
   if(t.dataset.h!==h||!t.querySelector(".ink")){const old=t.querySelector(".ink");t.innerHTML=h;if(old)t.append(old);t.dataset.h=h}
   t.querySelectorAll("a").forEach(a=>on(a.dataset.tk)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
@@ -1256,7 +1268,7 @@ function themeNow(){
 }
 function render(){const fs=flipStart(),was=flipPage;render0();dropHid();flipEnd(fs);inkAll();pmTurn();if(was&&was!==flipPage)pageIn(was.split("|")[0]);afterRender()}
 /* 9 넘김 방향: 오른쪽 메뉴·안쪽 화면은 오른쪽에서, 돌아갈 때는 왼쪽에서 들어옴 / 4 카드 펼치기: 누른 카드가 그 자리에서 커짐 */
-const ORD={board:0,q:.5,notes:1,note:1.5,nwrite:1.6,students:2,stu:2.5,tests:3,mats:3.1,reps:3.2,t:3.5,admin:4,rec:4,profile:9,privacy:10};let cardFrom=null;
+const ORD={board:0,q:.5,notes:1,note:1.5,nwrite:1.6,students:2,stu:2.5,tests:3,mats:3.1,units:3.15,reps:3.2,t:3.5,admin:4,rec:4,profile:9,privacy:10};let cardFrom=null;
 document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-open],[data-back]");if(!o)return;const el=o.dataset.open?o:document.querySelector(".detail [data-ak]");if(el)cardFrom={k:el.dataset.ak,r:el.getBoundingClientRect(),t:performance.now()}},true);
 function pageIn(was){if(reduceMo())return;const d=(ORD[page]??0)>=(ORD[was]??0)?1:-1,o={duration:440,easing:EZ,fill:"backwards"},m=document.querySelector("#app main"),cf=cardFrom&&performance.now()-cardFrom.t<900?cardFrom:null;cardFrom=null;
   const ask=document.querySelector("#app .listbar [data-ask]");if(ask&&innerWidth<=700)ask.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:560});
@@ -1277,6 +1289,7 @@ function render0(){
   else if(page==="rec"&&!ST()&&!isGrad())app.innerHTML=recView();
   else if(page==="tests"&&(isTeacher||(!isTA()&&!isGrad())))app.innerHTML=isTeacher?testsView():stuTestsView();
   else if(page==="mats"&&isTeacher)app.innerHTML=matsView();
+  else if(page==="units"&&isTeacher)app.innerHTML=unitsView();
   else if(page==="reps"&&isTeacher)app.innerHTML=repsView();
   else if(page==="t"&&(isTeacher||(!isTA()&&!isGrad())))app.innerHTML=isTeacher?testView(openT):stuTestView(openT);
   else if(page==="profile")app.innerHTML=profileView();
@@ -1422,8 +1435,108 @@ function goalForm(){const g=goals[me.uid]||{},gr=(myMember&&myMember.grade|0),de
       <label class="f" style="flex:1;min-width:200px">한 줄 다짐 (선택)<input type="text" id="g_note" maxlength="200" value="${esc(g.note||"")}" placeholder="예: 겨울방학 동안 한국사 개념 완성!"></label></div>
     <div class="row"><button class="btn primary sm">저장</button>${goals[me.uid]?'<button type="button" class="btn ghost sm" data-goaldel>목표 지우기</button>':""}<span class="small" id="gmsg">${Date.now()-gSaved<4000?"저장했어요. ":""}목표는 나와 선생님만 볼 수 있어요.</span></div></form></section>`}
 
+// ---------- 단원별 약점 분석 ----------
+// 문항마다 붙인 단원은 tests/{id}.units 에 문항 순서대로 저장. 값은 대단원 "10통사1-03" 또는 소단원 "10통사1-03-01", 안 붙인 문항은 "".
+// 단원 이름과 코드는 선생님 문제은행의 성취기준 코드와 같아요
+const UNITS=[
+ ["10통사1-01","통합적 관점",["통합적 관점의 의미와 특징", "통합적 관점의 필요성과 적용"]],
+ ["10통사1-02","인간, 사회, 환경과 행복",["행복의 기준과 의미", "행복한 삶의 조건"]],
+ ["10통사1-03","자연환경과 인간",["자연환경과 인간 생활", "자연에 대한 관점과 바람직한 관계", "환경 문제 해결 노력"]],
+ ["10통사1-04","문화와 다양성",["문화권의 특징과 삶의 방식", "문화 변동과 전통문화", "문화 상대주의와 보편 윤리", "다문화 사회와 문화적 다양성"]],
+ ["10통사1-05","생활공간과 사회",["산업화·도시화와 생활 변화", "교통·통신·과학기술 발달과 생활 변화", "지역의 공간 변화와 지역사회 참여"]],
+ ["10통사2-01","인권보장과 헌법",["인권의 의미와 확장", "헌법의 역할과 시민 참여", "국내외 인권 문제"]],
+ ["10통사2-02","사회정의와 불평등",["정의의 의미와 실질적 기준", "다양한 정의관", "사회 및 공간 불평등"]],
+ ["10통사2-03","시장경제와 지속가능발전",["자본주의의 전개와 시장·정부", "합리적 선택과 경제주체의 역할", "금융 자산과 자산 관리", "국제 분업과 무역"]],
+ ["10통사2-04","세계화와 평화",["세계화의 양상과 문제", "국제 사회의 갈등과 협력", "남북 분단과 동아시아 역사 갈등"]],
+ ["10통사2-05","미래와 지속가능한 삶",["세계의 인구 문제", "에너지 자원과 기후변화 대응", "미래 사회와 세계시민"]],
+ ["10한사1-01","근대 이전 한국사의 이해",["고대 국가의 형성과 성장", "고려의 통치 체제와 지배 세력", "조선의 성립과 정치 운영", "조선 후기의 새로운 변화"]],
+ ["10한사1-02","근대 이전 한국사의 탐구",["근대 이전 국제 관계와 대외 교류", "수취 체제와 경제생활", "신분제와 사회 구조", "사상과 문화, 국제 교류", "근대 이전 한국사 주제 탐구"]],
+ ["10한사1-03","근대 국가 수립의 노력",["개항과 국제 질서의 변동", "근대 국가 수립의 노력", "개항 이후 사회·경제·문화 변화", "국권 침탈과 국권 수호 운동"]],
+ ["10한사2-01","일제 식민 통치와 민족 운동",["일제의 식민 통치 정책", "식민지 경제 구조와 경제생활", "국내외 민족 운동의 흐름", "사회·문화 변화와 대중운동", "침략 전쟁과 독립 국가 건설 운동"]],
+ ["10한사2-02","대한민국의 발전",["냉전과 대한민국 정부 수립", "6·25 전쟁과 분단의 고착화", "4·19 혁명에서 6월 민주 항쟁까지", "산업화의 성과와 영향", "문화 변동과 일상생활의 변화"]],
+ ["10한사2-03","오늘날의 대한민국",["6월 민주 항쟁 이후의 민주화", "외환 위기 극복과 사회·문화 변동", "분단·동아시아 갈등 극복과 평화"]]];
+const UMAP={};UNITS.forEach(([c,n,s])=>{UMAP[c]=n;s.forEach((x,i)=>UMAP[c+"-0"+(i+1)]=x)});
+const uMaj=c=>String(c).slice(0,8),uRom=c=>["","Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ"][+String(c).slice(6,8)]||"",uCourse=c=>({통사:"통합사회",한사:"한국사"})[String(c).slice(2,4)]+String(c).slice(4,5);
+const uTag=c=>String(c).slice(2,5)+" "+uRom(c)+(c.length>8?"-"+(+c.slice(9)):""),uCnt=t=>(t.units||[]).filter(c=>UMAP[c]).length;
+const uCell=(t,i)=>{const c=(t.units||[])[i];return UMAP[c]?`<span class="small" title="${esc(uCourse(c)+" "+UMAP[uMaj(c)])}">${esc(UMAP[c])}</span>`:"<span class=\"small\">-</span>"};
+const UWEAK=60,UMIN=3; // 정답률 60% 미만이고 3문항 이상 풀었을 때만 약한 단원으로 표시
+let uE=null,uOpen=new Set(),uK="all",uC="통사";
+// 채점이 끝난(입력이 닫힌) 테스트만 셈. 학생 화면에는 결과가 공개된 테스트의 정답만 내려오므로 공개 전 결과는 섞이지 않아요
+const uTests=()=>tests.filter(t=>!t.open&&uCnt(t)&&tKeyOf(t));
+function uRates(t){if(!isTeacher)return (t.stats&&t.stats.rate)||[];const S=tSubsOf(t.id);return tKeyOf(t).map((k,i)=>S.length?S.filter(s=>(s.ans||[])[i]===k).length/S.length*100:null)}
+function uStat(uid,T,R){const M={};
+  (T||uTests()).forEach(t=>{const s=tsubs.find(x=>x.tid===t.id&&x.uid===uid);if(!s)return;const key=tKeyOf(t),r=(R&&R[t.id])||uRates(t);
+    key.forEach((k,i)=>{const c=(t.units||[])[i];if(!UMAP[c])return;const m=uMaj(c),o=M[m]||(M[m]={c:m,n:0,ok:0,cs:0,cn:0,subs:{},miss:[]}),ok=(s.ans||[])[i]===k;
+      o.n++;if(ok)o.ok++;else{let w=o.miss.find(x=>x.id===t.id);if(!w)o.miss.push(w={id:t.id,title:t.title||"",q:[]});w.q.push(i+1)}
+      if(r[i]!=null){o.cs+=+r[i];o.cn++}
+      if(c.length>8){const b=o.subs[c]||(o.subs[c]={n:0,ok:0});b.n++;if(ok)b.ok++}})});
+  Object.values(M).forEach(o=>{o.p=Math.round(o.ok/o.n*100);o.avg=o.cn?Math.round(o.cs/o.cn):null;o.weak=o.n>=UMIN&&o.ok/o.n*100<UWEAK});return M}
+const uSort=M=>Object.values(M).sort((a,b)=>(a.n<UMIN)-(b.n<UMIN)||a.p-b.p||(a.c<b.c?-1:1));
+const uCol=o=>o.n<UMIN?"#b5b5b1":o.weak?"var(--mark)":o.p>=80?"#1b7a45":"#111";
+function uPanel(uid,mine){const L=uSort(uStat(uid));
+  if(!L.length)return mine?"":`<section><div class="sectitle">단원별 약점</div><p class="small" style="margin:0">단원을 붙인 테스트 결과가 아직 없어요. 테스트를 열어 ‘단원 붙이기’를 하면 여기에 약한 단원부터 보여요.</p></section>`;
+  const W=L.filter(o=>o.weak);
+  return `<section><div class="sectitle">단원별 약점</div><div class="panel stack" style="gap:4px">
+    <p style="margin:0 0 10px;font-size:15px">${W.length?`지금 가장 약한 단원: <b>${esc(UMAP[W[0].c])}</b>${W.length>1?` <span class="small">외 ${W.length-1}개</span>`:""}`:L.some(o=>o.n>=UMIN)?`정답률 ${UWEAK}% 아래로 떨어진 단원이 없어요.`:"아직 푼 문항이 적어서 약한 단원을 정하기 일러요."}</p>
+    ${L.map(o=>{const k=uid+"|"+o.c,on=uOpen.has(k),sb=Object.entries(o.subs).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n);
+      return `<div class="urow"><button type="button" class="uhead" data-uwopen="${esc(k)}" aria-expanded="${on}"><span class="un"><span class="small">${uCourse(o.c)} ${uRom(o.c)}</span> <b>${esc(UMAP[o.c])}</b>${o.weak?` <span class="tag" style="color:var(--mark);background:#fdecea">약한 단원</span>`:o.n<UMIN?` <span class="tag">문항 적음</span>`:""}</span>
+        <span class="ubar"><i style="width:${o.p}%;background:${uCol(o)}"></i>${o.avg!=null?`<u style="left:${o.avg}%"></u>`:""}</span><span class="uv"><b style="color:${uCol(o)}">${o.p}%</b><span class="small">${o.ok}/${o.n}문항${o.avg!=null?` · 반 ${o.avg}%`:""}</span></span></button>
+      ${on?`<div class="udet">${sb.length?sb.map(([c,b])=>`<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:nowrap"><span>${esc(UMAP[c])}</span><span class="small" style="white-space:nowrap">${b.ok}/${b.n}문항 맞음</span></div>`).join(""):""}${o.miss.length?`<div class="small">틀린 문항</div>${o.miss.map(w=>`<div><button type="button" class="lnk" data-topen="${esc(w.id)}">${esc(w.title)}</button> <span class="small">${w.q.join(", ")}번</span></div>`).join("")}`:`<div class="small">이 단원은 모두 맞혔어요.</div>`}</div>`:""}</div>`}).join("")}
+    <p class="small" style="margin:10px 0 0">막대의 세로선은 반 정답률이에요. ${UMIN}문항 이상 풀고 정답률이 ${UWEAK}%보다 낮으면 약한 단원으로 표시해요. 단원을 누르면 틀린 문항이 나와요.</p></div></section>`}
+
+// 선생님: 테스트 상세의 단원 붙이기
+function uEditor(t){const n=t.n|0,c=uCnt(t),ed=uE&&uE.tid===t.id?uE:null;
+  if(!ed)return `<section class="panel stack"><div class="sectitle" style="margin:0">문항 단원</div><div class="row"><button class="btn ${c?"":"primary"} sm" data-uwedit="${esc(t.id)}">${c?"단원 고치기":"단원 붙이기"}</button><span class="small">${c?`${n}문항 중 ${c}문항에 단원을 붙였어요.`:"문항마다 단원을 붙이면 학생별로 약한 단원을 보여 줘요. 이미 채점한 테스트에도 붙일 수 있어요."}</span></div></section>`;
+  const pre=(t.subject|0)===1?"10한사":"10통사",G=UNITS.filter(u=>u[0].startsWith(pre)),cur=UNITS.find(u=>u[0]===ed.maj),br=ed.sub||ed.maj,left=ed.u.filter(x=>!x).length;
+  return `<section class="panel stack" id="uwbox"><div class="row" style="justify-content:space-between"><div class="sectitle" style="margin:0">문항 단원</div><button class="btn ghost sm" data-uwcancel>닫기</button></div>
+    <div class="f">1. 단원을 고르세요${["1","2"].map(k=>`<div class="row" style="gap:6px;margin-top:6px"><span class="small" style="width:62px">${uCourse(pre+k)}</span><div class="seg">${G.filter(u=>u[0].slice(4,5)===k).map(u=>`<button type="button" data-uwmaj="${u[0]}" aria-pressed="${ed.maj===u[0]}">${uRom(u[0])}. ${esc(u[1])}</button>`).join("")}</div></div>`).join("")}</div>
+    ${cur?`<div class="f">소단원까지 나누려면 고르세요 (선택)<div class="seg" style="margin-top:6px"><button type="button" data-uwsub="" aria-pressed="${!ed.sub}">대단원만</button>${cur[2].map((s,i)=>{const v=cur[0]+"-0"+(i+1);return `<button type="button" data-uwsub="${v}" aria-pressed="${ed.sub===v}">${esc(s)}</button>`}).join("")}</div></div>`:""}
+    <div class="f">2. 이 단원의 문항 번호를 누르세요<div class="ugrid">${ed.u.map((x,i)=>`<button type="button" data-uwq="${i}" class="${x?"on":""}${x&&x===br?" cur":""}" title="${x?esc(UMAP[x]):"단원 없음"}" ${br?"":"disabled"}><b>${i+1}</b><span>${x?uTag(x):"-"}</span></button>`).join("")}</div></div>
+    <div class="row" style="gap:8px"><input type="text" id="uwrange" data-keep maxlength="60" placeholder="한 번에 넣기: 1-5, 8" aria-label="문항 번호 범위" style="max-width:220px"${br?"":" disabled"}><button class="btn sm" data-uwrange ${br?"":"disabled"}>넣기</button><button class="btn ghost sm" data-uwrest ${br&&left?"":"disabled"}>남은 ${left}문항 모두 이 단원</button></div>
+    <div class="err" id="uwerr"></div>
+    <div class="row"><button class="btn primary" data-uwsave="${esc(t.id)}">단원 저장</button><span class="small">${br?`지금 고른 단원: ${esc(uTag(br))} ${esc(UMAP[br])}. 같은 번호를 다시 누르면 빠져요.`:"먼저 단원을 골라 주세요."}</span></div></section>`}
+
+// 선생님: 반 전체 단원 분석
+function unitsView(){
+  if(uK!=="all"&&!klasses[uK])uK="all";
+  const T=uTests(),R={};T.forEach(t=>R[t.id]=uRates(t));
+  const P=tPeople(null).filter(x=>uK==="all"||(x.s.classes||[]).includes(uK)).map(x=>({x,M:uStat(x.id,T,R)}));
+  const has=k=>P.some(p=>Object.keys(p.M).some(c=>c.slice(2,4)===k)),cs=!has(uC)&&has(uC==="통사"?"한사":"통사")?(uC==="통사"?"한사":"통사"):uC;
+  const cols=UNITS.filter(u=>u[0].slice(2,4)===cs&&P.some(p=>p.M[u[0]])).map(u=>u[0]),rows=P.filter(p=>cols.some(c=>p.M[c]));
+  const tot=cols.map(c=>{const o={c,n:0,ok:0};rows.forEach(p=>{const m=p.M[c];if(m){o.n+=m.n;o.ok+=m.ok}});o.p=Math.round(o.ok/o.n*100);o.weak=o.n>=UMIN&&o.ok/o.n*100<UWEAK;return o});
+  const cell=o=>o?`<td class="c ucell" style="background:${o.n<UMIN?"transparent":o.weak?"#fdecea":o.p>=80?"#e8f6ee":"transparent"};color:${uCol(o)}" title="${o.ok}/${o.n}문항"><b>${o.p}%</b><span>${o.ok}/${o.n}</span></td>`:`<td class="c ucell">-</td>`;
+  const worst=M=>{const L=uSort(Object.fromEntries(cols.filter(c=>M[c]).map(c=>[c,M[c]]))).filter(o=>o.weak);return L.length?esc(UMAP[L[0].c]):`<span class="small">없음</span>`};
+  rows.sort((a,b)=>{const w=p=>cols.filter(c=>p.M[c]&&p.M[c].weak).length;return w(b)-w(a)||a.x.m.name.localeCompare(b.x.m.name,"ko")});
+  const none=tests.filter(t=>!uCnt(t));
+  return intro("Units","단원 분석","테스트 문항에 붙인 단원으로 학생마다 약한 단원을 모아 봐요. 약한 단원이 많은 학생부터 보여요.")+
+  `<main class="gut">${tSwitch("units")}<div class="row" style="margin-bottom:18px;gap:10px"><div class="seg">${[["통사","통합사회"],["한사","한국사"]].map(([k,l])=>`<button type="button" data-uwc="${k}" aria-pressed="${cs===k}">${l}</button>`).join("")}</div>${kList().length?`<select id="uwk" aria-label="반" style="width:auto"><option value="all">전체 학생</option>${kList().map(([id,k])=>`<option value="${esc(id)}" ${uK===id?"selected":""}>${esc(k.name||"")}</option>`).join("")}</select>`:""}</div>
+  ${rows.length?`<div style="overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff"><table class="mt" style="min-width:${230+cols.length*104}px"><thead><tr><th style="padding-left:16px">학생</th>${cols.map(c=>`<th style="text-align:center">${uTag(c)}<br>${esc(UMAP[c])}</th>`).join("")}<th>가장 약한 단원</th></tr></thead><tbody><tr style="background:#fafaf8"><td style="padding-left:16px"><b>${uK==="all"?"전체":"반 전체"}</b></td>${tot.map(cell).join("")}<td></td></tr>
+    ${rows.map(p=>`<tr><td style="padding-left:16px;white-space:nowrap"><button class="lnk" data-sopen="${esc(p.x.id)}">${esc(p.x.m.name)}</button></td>${cols.map(c=>cell(p.M[c])).join("")}<td>${worst(p.M)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small" style="margin:10px 0 0">빨간 칸은 ${UMIN}문항 이상 풀고 정답률이 ${UWEAK}%보다 낮은 단원, 초록 칸은 80% 이상이에요. 흐린 숫자는 푼 문항이 ${UMIN}개보다 적어요. 이름을 누르면 틀린 문항까지 볼 수 있어요.</p>`
+  :`<div class="empty"><h2>아직 보여 줄 결과가 없어요</h2><p>아래 테스트를 열어 ‘단원 붙이기’를 하면, 채점한 답안으로 바로 계산해요.${T.length?"":" 폰 입력이 열려 있는 테스트는 닫은 뒤부터 들어가요."}</p></div>`}
+  ${none.length?`<section style="margin-top:34px"><div class="sectitle">단원을 아직 안 붙인 테스트 ${none.length}개</div><div class="stack" style="gap:8px">${none.map(t=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px"><span><b>${esc(t.title||"")}</b> <span class="small">${esc(dLabel(t.date))} · ${t.n|0}문항 · 제출 ${tSubsOf(t.id).length}명</span></span><button class="btn sm" data-uwgo="${esc(t.id)}">단원 붙이기</button></div>`).join("")}</div></section>`:""}</main>`}
+function uRange(txt,n){const out=[];for(const p of String(txt).split(/[\s,]+/).filter(Boolean)){const m=/^(\d+)(?:[-~](\d+))?$/.exec(p);if(!m)return null;const a=+m[1],b=+(m[2]||m[1]);if(a<1||b>n||a>b)return null;for(let i=a;i<=b;i++)out.push(i-1)}return out.length?out:null}
+function uStart(t){uE={tid:t.id,maj:"",sub:"",u:Array.from({length:t.n|0},(_,i)=>UMAP[(t.units||[])[i]]?t.units[i]:"")}}
+document.addEventListener("change",e=>{if(e.target.id==="uwk"){uK=e.target.value;e.target.blur();render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="uwrange"){e.preventDefault();const b=$("[data-uwrange]");if(b){b.focus();b.click()}}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.uwopen){uOpen.has(d.uwopen)?uOpen.delete(d.uwopen):uOpen.add(d.uwopen);render();return}
+  if(!isTeacher)return;
+  if(d.uwc){uC=d.uwc;render()}
+  else if(d.uwgo||d.uwedit){const t=tests.find(x=>x.id===(d.uwgo||d.uwedit));if(!t)return;uStart(t);if(d.uwgo){location.hash="t-"+t.id;setTimeout(()=>{const x=$("#uwbox");if(x)x.scrollIntoView({block:"center"})},600)}else render()}
+  else if(d.uwcancel!==undefined){uE=null;render()}
+  else if(!uE)return;
+  else if(d.uwmaj){uE.maj=d.uwmaj;uE.sub="";render()}
+  else if(d.uwsub!==undefined){uE.sub=d.uwsub;render()}
+  else if(d.uwq!==undefined){const i=+d.uwq,v=uE.sub||uE.maj;if(v){uE.u[i]=uE.u[i]===v?"":v;render()}}
+  else if(d.uwrange!==undefined){const v=uE.sub||uE.maj,L=uRange($("#uwrange").value,uE.u.length);if(!L){$("#uwerr").textContent=`1~${uE.u.length} 사이 번호를 ‘1-5, 8’처럼 적어 주세요.`;return}L.forEach(i=>uE.u[i]=v);render()}
+  else if(d.uwrest!==undefined){const v=uE.sub||uE.maj;uE.u=uE.u.map(x=>x||v);render()}
+  else if(d.uwsave){if(busy)return;busy=true;const id=d.uwsave,u=[...uE.u];try{await updateDoc(doc(db,"tests",id),{units:u});uE=null;render();alert0("단원을 저장했어요.")}catch(_){const x=$("#uwerr");if(x)x.textContent="저장하지 못했어요. 잠시 후 다시 해 주세요."}busy=false}
+});
+
 /* ----- 선생님: 테스트 목록 ----- */
-function tSwitch(cur){return `<div class="seg sw" style="margin-bottom:26px"><button data-tgo="tests" aria-pressed="${cur==="tests"}">테스트</button><button data-tgo="mats" aria-pressed="${cur==="mats"}">자료 배부</button><button data-tgo="reps" aria-pressed="${cur==="reps"}">오류 제보${reps.filter(r=>r.status==="new").length?` <span class="tag wait">${reps.filter(r=>r.status==="new").length}</span>`:""}</button></div>`}
+function tSwitch(cur){return `<div class="seg sw" style="margin-bottom:26px"><button data-tgo="tests" aria-pressed="${cur==="tests"}">테스트</button><button data-tgo="mats" aria-pressed="${cur==="mats"}">자료 배부</button><button data-tgo="units" aria-pressed="${cur==="units"}">단원 분석</button><button data-tgo="reps" aria-pressed="${cur==="reps"}">오류 제보${reps.filter(r=>r.status==="new").length?` <span class="tag wait">${reps.filter(r=>r.status==="new").length}</span>`:""}</button></div>`}
 function testsView(){
   const kl=kList();
   const form=tf?`<form class="panel stack" id="tform" data-keep>
@@ -1466,10 +1579,11 @@ function testView(id){
     <div class="row"><button class="btn sm" data-omrprint="${esc(t.id)}">이 테스트 OMR 답안지 인쇄</button><label class="btn primary sm" style="cursor:pointer">OMR 사진으로 채점<input type="file" id="omrpick" accept="image/*" multiple hidden></label><button class="btn ghost sm" data-tmanual>답 직접 입력</button></div>
     <p class="small" style="margin:0">OMR은 이 사이트에서 인쇄한 답안지만 읽을 수 있어요. 네 모서리 검은 네모가 다 나오게, 위가 위로 가도록 찍어 주세요. 여러 장을 한 번에 올려도 돼요.</p>
     <div class="row"><button class="btn ${t.released?"":"primary"} sm" data-trel="${esc(t.id)}">${t.released?"결과 공개 취소":"결과 공개"}</button><span class="small">${t.released?"학생이 자기 점수, 정답, 문항별 정답률을 보고 있어요.":"공개하면 학생에게 점수·정답·반 평균·문항별 정답률이 보이고, 폰 입력은 닫혀요."}</span></div></section>
+  ${uEditor(t)}
   <section><div class="sectitle">클리닉 대상 ${clinic.length}명 <span style="letter-spacing:0">(미제출 + ${pass}점 미만)</span></div>${clinic.length?`<div class="row">${clinic.map(x=>{const s=S.find(y=>y.uid===x.id);return `<span class="tag" style="font-size:13px;padding:6px 12px;${s?"color:var(--mark);background:#fdecea":""}">${esc(x.m.name)} · ${s?tScore(s.ans,key,pts)+"점":"미제출"}</span>`}).join("")}</div>`:`<p class="small">모두 통과했어요.</p>`}</section>
   <section><div class="sectitle">학생별 결과</div><table class="mt stk"><thead><tr><th>이름</th><th>제출</th><th>점수</th><th>결과</th><th></th></tr></thead><tbody>${rowsP.map(x=>{const s=S.find(y=>y.uid===x.id),v=s?tScore(s.ans,key,pts):null;
     return `<tr><td data-l="이름">${esc(x.m.name)}</td><td data-l="제출" class="c">${s?(s.via==="omr"?"OMR":s.via==="hand"?"직접 입력":"폰")+" · "+ago(s.at):"미제출"}</td><td data-l="점수" class="c">${s?v+" / "+tot:"-"}</td><td data-l="결과">${!s?`<span class="tag">미제출</span>`:v>=pass?`<span class="tag" style="color:#1b7a45;background:#e8f6ee">통과</span>`:`<span class="tag" style="color:var(--mark);background:#fdecea">미통과</span>`}</td><td><button class="btn ghost sm" data-tedit="${esc(x.id)}">${s?"답 보기·고치기":"답 입력"}</button></td></tr>`}).join("")}</tbody></table></section>
-  <section><div class="sectitle">문항별 정답률</div><table class="mt"><thead><tr><th>번호</th><th>정답</th><th>배점</th><th>정답률</th><th>많이 고른 오답</th></tr></thead><tbody>${key.map((k,i)=>`<tr><td><b>${i+1}</b></td><td class="c">${k}번</td><td class="c">${pts[i]}점</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;max-width:160px;height:8px;background:#eee;border-radius:4px;overflow:hidden"><div style="width:${rate[i]}%;height:100%;background:${rate[i]<50?"var(--mark)":"#111"}"></div></div><span class="c" style="color:${rate[i]<50?"var(--mark)":"#555"}">${S.length?rate[i]+"%":"-"}</span></div></td><td class="c">${wrongTop(i)}</td></tr>`).join("")}</tbody></table></section>
+  <section><div class="sectitle">문항별 정답률</div><table class="mt"><thead><tr><th>번호</th>${uCnt(t)?"<th>단원</th>":""}<th>정답</th><th>배점</th><th>정답률</th><th>많이 고른 오답</th></tr></thead><tbody>${key.map((k,i)=>`<tr><td><b>${i+1}</b></td>${uCnt(t)?`<td>${uCell(t,i)}</td>`:""}<td class="c">${k}번</td><td class="c">${pts[i]}점</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;max-width:160px;height:8px;background:#eee;border-radius:4px;overflow:hidden"><div style="width:${rate[i]}%;height:100%;background:${rate[i]<50?"var(--mark)":"#111"}"></div></div><span class="c" style="color:${rate[i]<50?"var(--mark)":"#555"}">${S.length?rate[i]+"%":"-"}</span></div></td><td class="c">${wrongTop(i)}</td></tr>`).join("")}</tbody></table></section>
   <div>${del}</div></main>`;
 }
 
@@ -1503,6 +1617,7 @@ function stuTestsView(){
   <section><div class="sectitle">지금 답을 낼 수 있는 테스트 ${live.length}</div>${live.length?`<div class="reqs">${live.map(t=>card(t,`<p class="small" style="margin:4px 0 0">${mySub(t)?"✓ 제출했어요 · 마감 전까지 고칠 수 있어요":"<b style='color:var(--mark)'>아직 안 냈어요</b> · 눌러서 답 입력"}</p>`)).join("")}</div>`:`<p class="small">지금 열려 있는 테스트가 없어요.</p>`}</section>
   ${(()=>{const D=[...done].sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(D.length<2)return "";const pc=(v,t)=>tTotal(t)?Math.round(v/tTotal(t)*1000)/10:null;
     return chartBox("내 점수 추이",{labels:D.map(t=>dotDate(t.date||"").slice(5)||"-"),full:D.map(t=>t.title||""),series:[{name:"내 점수",color:"#c0384c",data:D.map(t=>{const s=mySub(t);return s?pc(tScore(s.ans,t.key,t.pts),t):null})},{name:"반 평균",color:"#2f7f73",data:D.map(t=>t.stats&&t.stats.avg!=null?pc(+t.stats.avg,t):null)},{name:"통과선",color:"#999",w:1.4,dash:[5,4],data:D.map(t=>pc(t.pass|0,t))}]})})()}
+  ${uPanel(me.uid,true)}
   <section><div class="row" style="justify-content:space-between;align-items:baseline"><div class="sectitle">자료 오류 제보</div><button class="btn sm" data-rep="etc|">오류 제보하기</button></div>
     ${reps.length?`<div class="stack" style="gap:8px">${reps.slice(0,8).map(r=>`<div class="panel" style="padding:12px 14px"><div class="row" style="justify-content:space-between;gap:8px"><div>${repLine(r)}</div>${repTag(r)}</div>${r.reply?`<div class="small" style="margin-top:6px">선생님: ${esc(r.reply)}</div>`:""}</div>`).join("")}</div>`:`<p class="small" style="margin:0">워크북·테스트에서 오타나 정답 오류를 발견하면 알려 주세요.</p>`}</section>
   <section><div class="sectitle">결과 리포트 ${done.length}</div>${done.length?`<div class="reqs">${done.map(t=>{const s=mySub(t),v=s?tScore(s.ans,t.key,t.pts):null;return card(t,`<p class="small" style="margin:4px 0 0">${s?`내 점수 <b style="color:#111">${v}</b> / ${tTotal(t)} · ${v>=(t.pass|0)?"통과":"<b style='color:var(--mark)'>미통과 · 클리닉 대상</b>"}`:"제출 기록이 없어요"}</p>`)}).join("")}</div>`:`<p class="small">아직 공개된 결과가 없어요.</p>`}</section>
@@ -1514,7 +1629,7 @@ function stuTestView(id){
   if(t.released&&t.key){
     const key=t.key,pts=t.pts||[],st=t.stats||{},a=s?s.ans:[],v=s?tScore(a,key,pts):null,ok=v!==null&&v>=(t.pass|0);
     return head+`<section class="panel"><div class="stats" style="margin:0"><div><b>${v===null?"-":v}<small style="font-size:16px;color:#999">/${tTotal(t)}</small></b><span>내 점수</span></div><div><b>${st.avg??"-"}</b><span>반 평균</span></div><div><b>${st.max??"-"}</b><span>반 최고점</span></div><div><b style="color:${ok?"#1b7a45":"var(--mark)"}">${v===null?"미제출":ok?"통과":"미통과"}</b><span>결과</span></div></div>${v!==null&&!ok||v===null?`<p class="small" style="margin:16px 0 0">이번 테스트는 클리닉 대상이에요. 수업 뒤 클리닉에서 틀린 부분을 같이 다시 볼게요.</p>`:""}</section>
-    <section><div class="sectitle">문항별 결과</div><table class="mt"><thead><tr><th>번호</th><th>배점</th><th>정답</th><th>내 답</th><th>반 정답률</th></tr></thead><tbody>${key.map((k,i)=>{const m=(a||[])[i]|0,r=(st.rate||[])[i];return `<tr><td><b style="color:${m===k?"#111":"var(--mark)"}">${i+1}</b></td><td class="c">${pts[i]}점</td><td class="c">${k}번</td><td class="c" style="color:${m===k?"#1b7a45":"var(--mark)"};font-weight:600">${m?m+"번":"-"} ${m===k?"○":"✕"}</td><td class="c">${r===undefined?"-":r+"%"}</td></tr>`}).join("")}</tbody></table></section></main>`;
+    <section><div class="sectitle">문항별 결과</div><table class="mt"><thead><tr><th>번호</th>${uCnt(t)?"<th>단원</th>":""}<th>배점</th><th>정답</th><th>내 답</th><th>반 정답률</th></tr></thead><tbody>${key.map((k,i)=>{const m=(a||[])[i]|0,r=(st.rate||[])[i];return `<tr><td><b style="color:${m===k?"#111":"var(--mark)"}">${i+1}</b></td>${uCnt(t)?`<td>${uCell(t,i)}</td>`:""}<td class="c">${pts[i]}점</td><td class="c">${k}번</td><td class="c" style="color:${m===k?"#1b7a45":"var(--mark)"};font-weight:600">${m?m+"번":"-"} ${m===k?"○":"✕"}</td><td class="c">${r===undefined?"-":r+"%"}</td></tr>`}).join("")}</tbody></table></section></main>`;
   }
   if(!t.open)return head+`<div class="empty"><h2>답 입력이 닫혀 있어요</h2><p>${s?"제출한 답이 저장돼 있어요. 선생님이 결과를 공개하면 여기서 볼 수 있어요.":"선생님이 입력을 열면 여기서 답을 낼 수 있어요."}</p></div></main>`;
   const cur=tAns[t.id]||(tAns[t.id]=s?[...s.ans]:Array(n).fill(0)),filled=cur.filter(x=>x).length;
@@ -1793,7 +1908,7 @@ let boardY=0;
 function route(){
   const h=location.hash.slice(1),m=/^q-([A-Za-z0-9]{1,40})$/.exec(h),ms2=/^s-([A-Za-z0-9]{1,128})$/.exec(h);
   const mt=/^t-([A-Za-z0-9]{1,40})$/.exec(h),mn=/^n-([A-Za-z0-9]{1,40})$/.exec(h),me2=/^ne-([A-Za-z0-9]{1,40})$/.exec(h);
-  const np=m?"q":mt?"t":ms2?"stu":mn?"note":(me2||h==="nw")?"nwrite":(["board","mine","rec","profile","privacy","admin","students","notes","tests","mats","reps"].includes(h)?h:"board"),nid=m?m[1]:null,sid=ms2?ms2[1]:null,on=mn?mn[1]:null,ne=me2?me2[1]:null;
+  const np=m?"q":mt?"t":ms2?"stu":mn?"note":(me2||h==="nw")?"nwrite":(["board","mine","rec","profile","privacy","admin","students","notes","tests","mats","units","reps"].includes(h)?h:"board"),nid=m?m[1]:null,sid=ms2?ms2[1]:null,on=mn?mn[1]:null,ne=me2?me2[1]:null;
   const tid=mt?mt[1]:null;if(np===page&&nid===openId&&sid===openSid&&on===openN&&ne===nEdit&&tid===openT){render();return}
   if(np==="nwrite"){const x=ne&&posts.find(y=>y.id===ne);nCat=x?x.cat|0:0}
   flushDel();const oldP=page;if(page==="board"&&np==="q")boardY=scrollY;page=np;openId=nid;openSid=sid;openN=on;nEdit=ne;openT=tid;armed=null;if(form.target==="a")form.files=[];
